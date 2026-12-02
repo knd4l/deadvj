@@ -1,0 +1,91 @@
+<app-menu></app-menu>
+<body class="sb-nav-fixed">
+
+  <div id="layoutSidenav_content">
+
+    <main>
+      <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-25">
+                <div class="card shadow-lg border-0 rounded-lg mt-10">
+                    <div class="card-header"><h3 class="text-center font-weight-light my-6"><b>POSTULANTES EN EVENTOS DE EDUCACIÓN
+                      CONTINUA</b>
+                    </h3></div>
+                    <div class="card-body">
+
+          <table class="table table-bordered">
+          <tbody><tr>
+            <td><b>DESDE</b></td>
+            <td><b>HASTA</b></td>
+          </tr>
+
+          <tr>
+            <td>
+              <input class="form-control" id="txt_desde" type="date" (change)="consultaporSeleccion()" />
+
+          </td>
+            <td>
+              <input class="form-control" id="txt_hasta" type="date" (change)="consultaporSeleccion()" />
+            </td>
+            <td *ngIf="this.arriba ==1">
+<button class="btn btn-success" (click)="verReportePDF()" >Ver Reporte <i class="fa fa-file-pdf" title="Ver Reporte" aria-label="Ver Reporte"></i></button>
+            </td>
+
+          </tr>
+          </tbody></table>
+
+
+
+          <div class="table-responsive col-lg-12">
+            <table class="table table-bordered" style="font-size:10px;text-align: center;">
+              <thead _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" style="text-align: center;">
+
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 2%;">
+                        <a >N°</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 15%;">
+                        <a >NÚMERO DE DOCUMENTO</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 25%;">
+                        <a >APELLIDOS Y NOMBRES</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 25%;">
+                        <a >TEMÁTICA</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 14%;">
+                        <a >FECHA DE POSTULACIÓN</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 15%;">
+                        <a >NOTA DE POSTULACIÓN</a></th>
+
+                </tr>
+            </thead>
+            <tbody _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+              <tr _ngcontent-wnl-c51="" *ngFor="let usuario of postulantes | paginate: { itemsPerPage: 30, currentPage: pages } ;let i = index ">
+                <td _ngcontent-wnl-c51="">{{i+1}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.identificacion}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.apellidos+' '+usuario.nombres}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.tem_nombre}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.tut_fecha_registro}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.calificacion}}</td>
+
+              </tr>
+          </tbody>
+            </table>
+            <pagination-controls (pageChange)="pages = $event" previousLabel="Anterior"
+                                            nextLabel="Siguiente"></pagination-controls>
+
+
+
+        </div>
+
+
+      <div *ngIf="this.abajo ==1" class="card-footer text-center py-3" id="div_reporteabajo"><button class="btn btn-success" (click)="verReportePDF()">Ver Reporte <i class="fa fa-file-pdf" title="Ver Reporte" aria-label="Ver Reporte"></i></button></div>
+
+    </div>
+
+</div>
+</div>
+</div>
+</div>
+</main>
+
+</div>
+
+</body>

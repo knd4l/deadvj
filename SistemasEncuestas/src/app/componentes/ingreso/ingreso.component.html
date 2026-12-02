@@ -1,0 +1,399 @@
+<body class="sb-nav-fixed">
+
+  <div id="layoutSidenav_content">
+  <main>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-25">
+
+          <img class="img-responsive" style="display: block;max-width: 100%;height: auto;padding: 35;"
+          src="https://deadv.uta.edu.ec/apps/postulaciones/trabajaconnosotros/iconos/BNN2.png" alt="">
+
+      </div>
+     <!--  <h3 style="text-align: center"><i class="fas fa-user"></i><b> TEMATICAS PARA POSTULAR</b></h3><br>-->
+  </div>
+
+
+    <div id="layoutAuthentication_content">
+
+      <!-- TEMATICAS -->
+      <div *ngIf="elementInicio == true" class="login">
+        <div class="contenedor-principal">
+        <!-- GRID NUEVO -->
+        <div class="tematicas-grid">
+
+          <!-- DOCENCIA *ngIf="tematicasIn.length>0"-->
+          <div class="card" *ngIf="tematicasIn.length>0">
+            <div class="card-header">
+              <img src="https://deadv.uta.edu.ec/apps/postulaciones/trabajaconnosotros/iconos/docencia.png">
+              <h4>DOCENCIA</h4>
+            </div>
+            <ul>
+              <li *ngFor="let tem of tematicasIn">
+                {{ tem.temnombre }}
+              </li>
+            </ul>
+          </div>
+
+          <!-- TICS -->
+          <div class="card" *ngIf="tematicasTicsIn.length>0">
+            <div class="card-header">
+              <img src="https://deadv.uta.edu.ec/apps/postulaciones/trabajaconnosotros/iconos/tics.png">
+              <h4>TICS</h4>
+            </div>
+            <ul>
+              <li *ngFor="let tem of tematicasTicsIn">
+                {{ tem.temnombre }}
+              </li>
+            </ul>
+          </div>
+
+          <!-- INVESTIGACIÓN -->
+          <div class="card" *ngIf="tematicasInvestigacionIn.length>0">
+            <div class="card-header">
+              <img src="https://deadv.uta.edu.ec/apps/postulaciones/trabajaconnosotros/iconos/investigacion.png">
+              <h4>INVESTIGACIÓN</h4>
+            </div>
+            <ul>
+              <li *ngFor="let tem of tematicasInvestigacionIn">
+                {{ tem.temnombre }}
+              </li>
+            </ul>
+          </div>
+
+          <!-- SALUD -->
+          <div class="card" *ngIf="tematicasSalIn.length>0">
+            <div class="card-header">
+              <img src="https://deadv.uta.edu.ec/apps/postulaciones/trabajaconnosotros/iconos/salud.png">
+              <h4>SALUD</h4>
+            </div>
+            <ul>
+              <li *ngFor="let tem of tematicasSalIn">
+                {{ tem.temnombre }}
+              </li>
+            </ul>
+          </div>
+
+          <!-- GERENCIAL -->
+          <div class="card" *ngIf="tematicasGerIn.length>0">
+            <div class="card-header">
+              <img src="https://deadv.uta.edu.ec/apps/postulaciones/trabajaconnosotros/iconos/gerencial.png">
+              <h4>GERENCIAL</h4>
+            </div>
+            <ul>
+              <li *ngFor="let tem of tematicasGerIn">
+                {{ tem.temnombre }}
+              </li>
+            </ul>
+          </div>
+
+          <div class="boton-contenedor">
+            <button type="button" class="btn btn-success" (click)="irLogin()">
+              Siguiente <i class="fa fa-arrow-right"></i>
+            </button>
+          </div>
+
+        </div>
+        <br>
+
+
+
+
+        </div>
+
+
+
+      </div>
+
+
+      <div *ngIf="elementLogin == true" >
+
+
+        <form class="custom-form" method="post">
+        <!--  <h4 style="text-align:center;"><strong><span>SISTEMA DE FORMULARIOS<img class="sp-default-logo hidden-xs" width="200" height="80" src="https://deadv.uta.edu.ec/images/2017/componentes/logo2020.png" alt="DEaDV"></span></strong></h4>
+        <h4 style="text-align:center;"><strong><span>SISTEMA DE POSTULACIÓN</span></strong></h4>-->
+            <input
+            type="string"
+            name="txt_usuario"
+            id="txt_usuario"
+            placeholder="Usuario"
+            required="required"
+            value="{{this.ip}}"
+
+          />
+
+
+          <input
+            type="password"
+            name="txt_contrasena"
+            id="txt_contrasena"
+            placeholder="Contraseña"
+            required="required"
+
+          />
+
+          <button type="submit" style="background: #828185;" (click)="logearUsuario()" >Entrar</button>
+          <br>
+         <!-- <canvas  id="myD" #canvasRefe></canvas>-->
+
+        <div class="container-title">
+          <div class="d-flex align-items-center mt-3 mb-0">
+            <button type="submit" style="background: #28A745;" (click)="registrarUsuario()">Registrarme</button>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <button type="submit" style="background: #DC3545;" (click)="recuperarUsuario()">¿Olvidaste tu contraseña?</button>
+          </div></div>
+        </form>
+      </div><!--fin del login-->
+
+
+      <div *ngIf="elementOlvide == true" class="login">
+
+        <form class="custom-form" method="post">
+
+        <h4 style="text-align:center;"><strong><span>Recuperar tu cuenta</span></strong></h4>
+        <h5 style="text-align:center;">Ingresa tu correo electrónico para recuperar tu cuenta.</h5>
+          <input
+            type="email"
+            name="txt_correoR"
+            id="txt_correoR"
+            placeholder="Correo"
+            required="required"
+            (change)="checkCorreoRecupera()"
+          />
+
+          <div class="container-title">
+            <div class="d-flex align-items-center mt-3 mb-0">
+              <button (click)="regresarLogin()" style="background: #DC3545;" >Cancelar</button>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <button type="submit" (click)="recuperarUsuarioSistema()" style="background: #28A745;">Recuperar usuario</button>
+            </div></div>
+
+        </form>
+    </div>
+
+    <div *ngIf="elementverificacion == true" class="login">
+
+      <form class="custom-form" method="post">
+
+      <h4 style="text-align:center;"><strong><span>Ingresa el código de seguridad</span></strong></h4>
+      <h6 style="text-align:center;">
+        Se envió a tu correo un código de confirmación para la recuperacion de tu contraseña.</h6>
+        <input
+          type="string"
+          name="txt_codigo"
+          id="txt_codigo"
+          placeholder="Ingresa el código"
+          required="required"
+        />
+
+        <h6>Enviamos el código a:<b> {{this.correorecupera}}</b></h6>
+
+        <div class="container-title">
+          <div class="d-flex align-items-center mt-3 mb-0">
+            <button (click)="regresarLogin()" style="background: #DC3545;">Cancelar</button>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <button type="submit" (click)="validarCodigos()" style="background: #28A745;" >Recuperar</button>
+          </div></div>
+
+      </form>
+  </div>
+
+    <div *ngIf="elementRegistro == true">
+
+
+
+      <form class="custom-form" method="post">
+
+
+        <div class="row justify-content-center">
+          <div class="col-lg-25">
+
+
+                  <div class="card-header"><h4><i class="icon fa fa-user"></i> Registrarme</h4></div>
+
+
+                  <div class="card-body">
+
+                    <div class="container-title">
+                          <div class="d-flex align-items-center mt-3 mb-0">
+                       <!--         <h6 class="text-center font-weight-light my-6"><b>Tipo de documento:</b></h6>&nbsp;-->
+                                  <select id="cbx_tipodoc" name="account" class="form-control" #mySelect (change)="tipodocumento(mySelect.value)" >
+                                          <option value="Seleccionar">Tipo de documento...</option>
+                                          <option value="Cedula">Cédula</option>
+                                          <option value="Pasaporte">Pasaporte</option>
+                                      </select>&nbsp;&nbsp;&nbsp;
+
+                                      <input *ngIf="this.tipodocu== 'Seleccionar'" class="form-control"  id="txt_cedula" type="text" placeholder="Número de Documento*:" (input)="checkCedula($event) " />
+                                        <input *ngIf="this.tipodocu== 'Cedula'"  class="form-control"  id="txt_cedula" type="text" placeholder="Número de Documento*:" (focusout)="onFocusOutEvent($event)"  onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 0 || event.charCode == 46"/>
+                                        <input *ngIf="this.tipodocu== 'Pasaporte'"  class="form-control"  id="txt_cedula" type="text" placeholder="Número de Documento*:" (focusout)="onFocusOutEvent($event)" />
+
+                          </div></div>
+
+                          <div class="container-title">
+
+                          <div class="d-flex align-items-center mt-3 mb-0">
+                              <input class="form-control" id="txt_nombres"  required="required" required  type="text" placeholder="Nombres" oninput="javascript:this.value=this.value.toUpperCase();" (input)="validarNombre($event)"/>
+                              &nbsp;&nbsp;&nbsp;
+                              <input class="form-control" id="txt_apellidos"  required type="text" placeholder="Apellidos" oninput="javascript:this.value=this.value.toUpperCase();" (input)="validarApellido($event)" />
+
+                          </div></div>
+                          <div class="container-title">
+
+                          <div class="d-flex align-items-center mt-3 mb-0">
+                            <select id="cbx_genero" name="account" class="form-control" >
+                              <option value="">Genero...</option>
+                              <option value="Masculino">Masculino</option>
+                              <option value="Femenino">Femenino</option>
+                          </select>&nbsp;&nbsp;&nbsp;
+                            &nbsp;&nbsp;&nbsp;
+                            <input class="form-control" id="txt_fecha_nac" type="text"  onfocus="(this.type='date')" placeholder="Fecha de Nacimiento" />
+
+                        </div></div>
+                        <div class="container-title">
+                          <div class="d-flex align-items-center mt-3 mb-0">
+                            <input class="form-control" id="txt_correo" type="text"  placeholder="Correo Electrónico" (change)="checkCorreo()" oninput="javascript:this.value=this.value.toLowerCase();"/>
+                              &nbsp;&nbsp;&nbsp;
+                              <input class="form-control" id="txt_telefono" type="text"  placeholder="Celular" maxlength="10"  />
+                          </div></div>
+                          <div class="container-title">
+
+                            <div class="d-flex align-items-center mt-3 mb-0">
+                                <input class="form-control" id="txt_contraRegi"  required="required" required  type="password" placeholder="Contraseña" (input)="validarContrasena($event)" />
+                                &nbsp;&nbsp;&nbsp;
+                                <input class="form-control" id="txt_contraRegiVeri"  required type="password" placeholder="Repetir Contraseña"/>
+
+                            </div></div>
+                          <!--  <div class="container-title" *ngIf="contraseValidaRegistro == 0">
+                              <div class="d-flex align-items-center mt-3 mb-0">
+                            <p style="text-align: justify;"><i *ngIf="esletraMay == 0" style=" color:whitesmoke;background-color:#c92c17;">* Letra mayuscula<br></i><i style=" color:whitesmoke;background-color:#c92c17;" *ngIf="esletraMin == 0">* Letra minuscula<br></i><i style=" color:whitesmoke;background-color:#c92c17;" *ngIf="esdiezval == 0">* Minimo 10 caracteres</i></p>
+                            &nbsp;&nbsp;&nbsp;<p style="text-align: justify;"><i style=" color:whitesmoke;background-color:#c92c17;" *ngIf="esnumero == 0">* Números<br></i><i style=" color:whitesmoke;background-color:#c92c17;" *ngIf="escaracter == 0">* Caracter especial</i></p>
+                            </div></div>-->
+                          <div class="container-title">
+                            <div class="d-flex align-items-center mt-3 mb-0">
+                              <button (click)="regresarLogin()" style="background: #DC3545;">Cancelar</button>
+                                &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <button type="submit" (click)="registrarUsuarioSistema()" style="background: #28A745;">Registrarme</button>
+                            </div></div>
+
+
+
+
+                  </div>
+                  <div class="card-footer text-center py-3">
+
+                  </div>
+
+          </div>
+      </div>
+
+
+        </form>
+
+    </div>
+
+    </div>
+
+  </main>
+  </div>
+  </body>
+
+  <style>
+
+/* Banner */
+.banner {
+  max-width: 80%;
+  margin-bottom: 20px;
+}
+
+/* GRID DE TEMATICAS */
+.tematicas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tematicas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* TARJETAS */
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* HEADER */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid #eef1f6;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+}
+
+.card-header img {
+  width: 34px;
+}
+
+.card-header h4 {
+  margin: 0;
+  color: #0d2c6c;
+  font-weight: 700;
+}
+
+/* LISTA */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  padding: 10px;
+  border-bottom: 1px solid #f2f2f2;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+li:hover {
+  background: #f4f7fc;
+  padding-left: 14px;
+  color: #0d2c6c;
+}
+
+.contenedor-principal {
+  display: flex;
+  flex-direction: column;
+  min-height: 80vh; /* ocupa pantalla */
+}
+
+.tematicas-grid {
+  flex: 1; /* 👈 empuja el botón hacia abajo */
+}
+
+
+.boton-contenedor {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+  </style>
+
+

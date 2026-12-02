@@ -1,0 +1,1065 @@
+<app-menu></app-menu>
+<body class="sb-nav-fixed">
+
+  <div id="layoutSidenav_content">
+
+    <main>
+      <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-25">
+                <div class="card shadow-lg border-0 rounded-lg mt-10">
+                    <div class="card-header"><h3 class="text-center font-weight-light my-6"><b>Calificar Postulantes</b>
+                    </h3></div>
+                    <div class="card-body">
+
+
+                      <div *ngIf="viewLista == true">
+
+
+          <table class="table table-bordered">
+          <tbody><tr>
+            <td><b>Nº Registros</b></td>
+            <td ><b>Temática</b></td>
+            <td ><b>Observación</b></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="dato">
+                <span class="label">Postulados: </span>
+                <span class="valor">{{ totalpostulantes }}</span>
+              </div>
+
+              <div class="dato">
+                <span class="label">Calificados: </span>
+                <span class="valor">{{ totalCalificados }}</span>
+              </div>
+
+            </td>
+            <td>
+                <select class="form-control ng-valid ng-not-empty ng-dirty ng-valid-parse ng-touched"  id="cmbtematica" ng-model="nombretema" ng-change="paginacion(0,tematica.Codigo,cmbDocente,cmbExperiencia);" aria-invalid="false"  (change)="consultaporSeleccion()" >
+                   <option value="" *ngIf='this.nombretema != " "'>{{this.nombretema}}</option>
+                   <option *ngFor="let temas of tematicas" [value]="temas.temid">{{temas.temnombre}}
+                    </option>
+                </select>
+
+            </td>
+            <td>
+              <div class="col-sm-6">
+                <button class="btn btn-secondary" [ngStyle]="{'display':this.idtema!=''?'block':'none'}" data-bs-toggle="modal" data-bs-target="#notificarEntrevista"> Agregar</button>
+              </div>
+          </td>
+
+        </tr>
+          </tbody></table>
+
+         <table class="table table-bordered" style="display: none;">
+          <tbody><tr>
+            <td><b>Docente en la UTA</b></td>
+            <td><b>Experiencia en Capacitación</b></td>
+          </tr>
+          <tr>
+            <td>
+                <select class="form-control ng-pristine ng-untouched ng-valid ng-empty" ng-model="cmbDocente"  id="cmbDocente" ng-change="paginacion(0,tematica.Codigo,cmbDocente,cmbExperiencia);" aria-invalid="false" (change)="consultaporSeleccion()">
+                    <option value="">- Seleccione -</option>
+                    <option value="Si">Si</option>
+                    <option value="No">No</option>
+                </select>
+            </td>
+            <td>
+                <select class="form-control ng-pristine ng-untouched ng-valid ng-empty" id="cmbExperiencia" ng-model="cmbExperiencia" ng-change="paginacion(0,tematica.Codigo,cmbDocente,cmbExperiencia);" aria-invalid="false" (change)="consultaporSeleccion()">
+                    <option value="">- Seleccione -</option>
+                    <option value="Si">Si</option>
+                    <option value="No">No</option>
+                </select>
+            </td>
+
+          </tr>
+          </tbody></table>
+
+
+
+            <table class="table table-bordered">
+              <tbody>
+                <tr style="text-align: center;color: #0d2c6c;">
+                  <td><b>Notificar a todos</b></td>
+                  <td *ngIf="this.fechatodos"><b>Notificar terna</b></td>
+                  <td *ngIf="this.fechaterna"><b>Notificar ganador</b></td>
+                </tr>
+                <tr>
+                <td>
+                  <div class="form-group row justify-content-center">
+                      <div class="col-sm-6">
+                        <button class="btn btn-secondary" [ngStyle]="{'display':this.idtema!=''?'block':'none'}" (click)="enviarcorreos()"><i class="fa fa-envelope fa-lg" title="Notificar" aria-label="Notificar"></i> Notificar</button>
+                      </div>
+
+                  </div>
+              </td>
+              <td>
+                <div  *ngIf="this.fechatodos"  class="form-group row justify-content-center">
+                    <div class="col-sm-6">
+                      <button class="btn btn-secondary"[ngStyle]="{'display':this.idtema!=''?'block':'none'}" (click)="enviarcorreosTerna();"><i class="fa fa-envelope fa-lg" title="Notificar" aria-label="Notificar"></i> Notificar</button>
+                    </div>
+                </div>
+            </td>
+            <td *ngIf="this.fechaterna">
+              <div class="form-group row justify-content-center">
+                  <div class="col-sm-6">
+                    <button class="btn btn-secondary"  [ngStyle]="{'display':this.idtema!=''?'block':'none'}" (click)="enviarcorreosGanador()"><i class="fa fa-envelope fa-lg" title="Notificar" aria-label="Notificar"></i> Notificar</button>
+                  </div>
+              </div>
+          </td>
+        </tr>
+        <tr *ngIf="numeronotificado >= 1" style="text-align: center;color: #0d2c6c;">
+          <td *ngIf="this.fechatodos"><b>Notificado: {{fechatodos}}</b></td>
+          <td *ngIf="this.fechaterna"><b >Notificado: {{fechaterna}}</b></td>
+          <td *ngIf="this.fechaganador"><b>Notificado: {{fechaganador}}</b></td>
+        </tr>
+
+
+        </tbody></table>
+
+
+        <div class="table-responsive col-lg-12" style="overflow-x: auto;">
+          <table class="table table-bordered tabla-ajustada" style="font-size: 12;text-align: center;">
+              <thead _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" style="background: #0d2c6c;
+              color: white;">
+                <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 10%;">
+                        <a >Identificación</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 25%;">
+                        <a >Nombres</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 10%;">
+                        <a >Teléfono</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 30%;">
+                        <a >Correo</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 16%;">
+                        <a >F. Registro</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 12%;">
+                        <a >Estado</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 16%;">
+                        <a >ver/Calificar</a></th>
+                </tr>
+            </thead>
+            <tbody _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+              <tr _ngcontent-wnl-c51="" *ngFor="let usuario of users | paginate: { itemsPerPage: 25, currentPage: pages } ;let i = index ">
+
+                  <td _ngcontent-wnl-c51="">{{usuario.identificacion}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.apellidos+' '+usuario.nombres}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.celular}}</td>
+                  <td _ngcontent-wnl-c51="" >{{usuario.correo}}</td>
+                  <td _ngcontent-wnl-c51="">{{ usuario.tut_fecha_registro | date:'dd/MM/yyyy' }}</td>
+                  <td _ngcontent-wnl-c51="" [ngStyle]="{'background-color':usuario.tut_estado=='CALIFICADO'?'#F5DEB3':'#F1F0EA'}">{{usuario.tut_estado}}</td>
+                  <td _ngcontent-wnl-c51="" >
+                      <div class="d-flex align-items-right justify-content-between mt-14 mb-0">
+                      <button [ngStyle]="{'display':usuario.tut_estado=='CALIFICADO'?'none':'block'}" class="btn btn-success" (click)="calificarVista(usuario.identificacion, usuario.id)"><i class="icon fa fa-edit" title="Calificar Postulante" aria-label="Calificar Postulante"></i></button>
+                      <button [ngStyle]="{'display':usuario.tut_estado!='CALIFICADO'?'none':'block'}" class="btn btn-primary" (click)="vercalificacionVista(usuario.identificacion, usuario.id)"><i class="icon fa fa-eye " title="Ver Calificación" aria-label="Ver Calificación"></i></button>&nbsp;
+                      <button [ngStyle]="{'display':usuario.tut_estado!='CALIFICADO'?'none':'block'}" class="btn btn-danger" (click)="verFormularioPDF(usuario.identificacion, this.idtema)"><i class="fa fa-file-pdf" title="Ver Postulante" aria-label="Ver Postulante"></i></button>&nbsp;
+                      <button *ngIf="this.rol_usuario==1" [ngStyle]="{'display':usuario.tut_estado!='CALIFICADO'?'none':usuario.tut_recalifica==1?'none':'block'}" class="btn btn-secondary" (click)="recalificarPostulante(usuario.identificacion, usuario.id)"><i class="fa fa-retweet" title="Activar Recalificación" aria-label="Activar Recalificación"></i></button>
+                      <button *ngIf="this.rol_usuario==1 || this.rol_usuario==2" [ngStyle]="{'display':usuario.tut_estado!='CALIFICADO'?'none':usuario.tut_recalifica!=1?'none':'block'}" class="btn btn-outline-success" (click)="recalificarVista(usuario.identificacion, usuario.id)"><i class="icon fa fa-edit" title="Recalificar Postulante" aria-label="Recalificar Postulante"></i></button>
+                      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#usuarioModalPrinc" (click)="verHojaVidaPrincipal(usuario.adjunto)"><i class="fa fa-file-pdf" title="Ver Hoja de vida" aria-label="Ver Hoja de vida" data-bs-toggle="modal" data-bs-target="#usuarioModal"></i> CV</button>
+                    </div>
+                  </td>
+              </tr>
+          </tbody>
+            </table>
+            <pagination-controls (pageChange)="pages = $event" previousLabel="Anterior"
+                                            nextLabel="Siguiente"></pagination-controls>
+
+
+
+
+        </div>
+      </div><!--fin de la vista listas-->
+      <div class="modal fade" id="usuarioModalPrinc" tabindex="-1" aria-labelledby="usuarioModalModalLabelPrinc" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <iframe [src]='valorHVpdfPrinc' style="width:880px; height:800px;" frameborder="0"></iframe>
+
+            </div>
+
+                </div>
+
+            </div>
+
+      <div *ngIf="viewCalificar == true">
+           <!-- Modal hoja de vida-->
+
+
+
+                <!-- Modal crear usuario profe-->
+         <div class="modal" id="usuarioModal" tabindex="-1" aria-labelledby="usuarioModalModalLabel" aria-hidden="true" >
+          <div class="modal-dialog">
+            <div class="modal-content">
+
+              <div class="modal-body">
+
+                      <form>
+
+
+                          <div class="card shadow-lg border-0 rounded-lg mt-10">
+                            <iframe [src]='valorHVpdf' style="width:850px; height:600px;" frameborder="0"></iframe></div>
+                            <br>
+                            <div class="card shadow-lg border-0 rounded-lg mt-10">
+                              <table class="table table-bordered">
+                                <tbody><tr style="text-align: center;">
+                                  <td colspan="2" style="width: 38%;"><b>Parámetros de Calificación</b></td>
+                                  <td><b>Puntaje Obtenido</b></td>
+                                  <td><b>Observación</b></td>
+                                </tr>
+                                <tr>
+                                  <td style="width: 2%;"><b>1</b></td>
+                                  <td><b>Título afin al área</b></td>
+                                  <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" min="0" max="30" id="txtNota_titulo_afinHV" aria-invalid="false" placeholder="/30 pts" (keyup)="sumarNotaPostulanteVentHV()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                                  <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_titulo_afinHV" aria-invalid="false" (keyup)="pasarObservacionHV()"></td>
+                                </tr>
+
+                                <tr>
+                                  <td style="width: 2%;"><b>2</b></td>
+                                  <td><b>Experiencia como Instructor</b></td>
+                                  <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_instHV" aria-invalid="false" placeholder="/40 pts" (keyup)="sumarNotaPostulanteVentHV()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                                  <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_instHV" aria-invalid="false" (keyup)="pasarObservacionHV()"></td>
+                                </tr>
+
+                                <tr>
+                                  <td style="width: 2%;"><b>3</b></td>
+                                  <td><b>Experiencia en uso de plataformas</b></td>
+                                  <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_platfHV" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulanteVentHV()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                                  <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_platfHV" aria-invalid="false" (keyup)="pasarObservacionHV()"></td>
+                                </tr>
+
+                                <tr>
+                                  <td style="width: 2%;"><b>4</b></td>
+                                  <td><b>Experiencia en ejercicio laboral</b></td>
+                                  <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_laborHV" aria-invalid="false" placeholder="/20 pts" (keyup)="sumarNotaPostulanteVentHV()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                                  <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_laborHV" aria-invalid="false" (keyup)="pasarObservacionHV()"></td>
+                                </tr>
+
+                                <tr>
+                                  <td style="width: 2%;"><b>5</b></td>
+                                  <td><b>Actualización en el área</b></td>
+                                  <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_actlz_areaHV" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulanteVentHV()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                                  <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_actlz_areaHV" aria-invalid="false" (keyup)="pasarObservacionHV()"></td>
+                                </tr>
+                                <tr>
+                                  <td colspan="2" style="text-align: right;"><b style="text-align: right;">Total del Puntaje de Mérito</b></td>
+                                  <td colspan="2">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalpuntaje}} puntos</b></td>
+                                  </tr>
+
+                                </tbody>
+                              </table>
+
+                          </div>
+
+
+                      </form>
+                </div>
+            </div>
+
+                  </div>
+              </div>
+
+
+
+                <!-- Modal Modalidad Presencial -->
+           <div class="modal fade" id="usuarioModalPres" tabindex="-1" aria-labelledby="usuarioModalModalLabelPres" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-body">
+
+                  <form>
+
+
+                      <div class="card shadow-lg border-0 rounded-lg mt-10">
+                <iframe [src]='valorPrespdf' style="width:850px; height:700px;" frameborder="0"></iframe></div>
+                <br>
+                <div class="card shadow-lg border-0 rounded-lg mt-10">
+                  <table class="table table-bordered">
+                    <tbody><tr style="text-align: center;">
+                      <td colspan="2" style="width: 38%;"><b>Parámetros de Calificación</b></td>
+                      <td><b>Puntaje Obtenido</b></td>
+                      <td><b>Observación</b></td>
+                    </tr>
+                    <tr>
+                      <td style="width: 2%;"><b>1</b></td>
+                      <td><b>Título afin al área</b></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" min="0" max="30" id="txtNota_titulo_afinPres" aria-invalid="false" placeholder="/30 pts" (keyup)="sumarNotaPostulanteVentPres()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_titulo_afinPres" aria-invalid="false" (keyup)="pasarObservacionPres()"></td>
+                    </tr>
+
+                    <tr>
+                      <td style="width: 2%;"><b>2</b></td>
+                      <td><b>Experiencia como Instructor</b></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_instPres" aria-invalid="false" placeholder="/40 pts" (keyup)="sumarNotaPostulanteVentPres()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_instPres" aria-invalid="false" (keyup)="pasarObservacionPres()"></td>
+                    </tr>
+
+                    <tr>
+                      <td style="width: 2%;"><b>3</b></td>
+                      <td><b>Experiencia en uso de plataformas</b></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_platfPres" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulanteVentPres()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_platfPres" aria-invalid="false" (keyup)="pasarObservacionPres()"></td>
+                    </tr>
+
+                    <tr>
+                      <td style="width: 2%;"><b>4</b></td>
+                      <td><b>Experiencia en ejercicio laboral</b></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_laborPres" aria-invalid="false" placeholder="/20 pts" (keyup)="sumarNotaPostulanteVentPres()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_laborPres" aria-invalid="false" (keyup)="pasarObservacionPres()"></td>
+                    </tr>
+
+                    <tr>
+                      <td style="width: 2%;"><b>5</b></td>
+                      <td><b>Actualización en el área</b></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_actlz_areaPres" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulanteVentPres()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_actlz_areaPres" aria-invalid="false" (keyup)="pasarObservacionPres()"></td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" style="text-align: right;"><b style="text-align: right;">Total del Puntaje de Mérito</b></td>
+                      <td colspan="2">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalpuntaje}} puntos</b></td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+              </div>
+
+
+                    </form>
+        </div>
+                </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Modal Modalidad Virtual -->
+           <div class="modal fade" id="usuarioModalVirt" tabindex="-1" aria-labelledby="usuarioModalModalLabelVirt" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-body">
+
+                  <form>
+
+
+                      <div class="card shadow-lg border-0 rounded-lg mt-10">
+                <iframe [src]='valorVirtpdf' style="width:850px; height:700px;" frameborder="0"></iframe></div>
+                <br>
+                <div class="card shadow-lg border-0 rounded-lg mt-10">
+                  <table class="table table-bordered">
+                    <tbody><tr style="text-align: center;">
+                      <td colspan="2" style="width: 38%;"><b>Parámetros de Calificación</b></td>
+                      <td><b>Puntaje Obtenido</b></td>
+                      <td><b>Observación</b></td>
+                    </tr>
+                    <tr>
+                      <td style="width: 2%;"><b>1</b></td>
+                      <td><b>Título afin al área</b></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" min="0" max="30" id="txtNota_titulo_afinVirt" aria-invalid="false" placeholder="/30 pts" (keyup)="sumarNotaPostulanteVentVirt()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_titulo_afinVirt" aria-invalid="false" (keyup)="pasarObservacionVirt()"></td>
+                    </tr>
+
+                    <tr>
+                      <td style="width: 2%;"><b>2</b></td>
+                      <td><b>Experiencia como Instructor</b></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_instVirt" aria-invalid="false" placeholder="/40 pts" (keyup)="sumarNotaPostulanteVentVirt()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_instVirt" aria-invalid="false" (keyup)="pasarObservacionVirt()"></td>
+                    </tr>
+
+                    <tr>
+                      <td style="width: 2%;"><b>3</b></td>
+                      <td><b>Experiencia en uso de plataformas</b></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_platfVirt" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulanteVentVirt()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_platfVirt" aria-invalid="false" (keyup)="pasarObservacionVirt()"></td>
+                    </tr>
+
+                    <tr>
+                      <td style="width: 2%;"><b>4</b></td>
+                      <td><b>Experiencia en ejercicio laboral</b></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_laborVirt" aria-invalid="false" placeholder="/20 pts" (keyup)="sumarNotaPostulanteVentVirt()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_laborVirt" aria-invalid="false" (keyup)="pasarObservacionVirt()"></td>
+                    </tr>
+
+                    <tr>
+                      <td style="width: 2%;"><b>5</b></td>
+                      <td><b>Actualización en el área</b></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_actlz_areaVirt" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulanteVentVirt()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                      <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_actlz_areaVirt" aria-invalid="false" (keyup)="pasarObservacionVirt()"></td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" style="text-align: right;"><b style="text-align: right;">Total del Puntaje de Mérito</b></td>
+                      <td colspan="2">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalpuntaje}} puntos</b></td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+              </div>
+
+
+                    </form>
+                  </div>
+              </div>
+                    </div>
+
+                </div>
+
+
+
+
+
+        <table class="table table-bordered">
+        <tbody><tr>
+          <td><b>Nombre del Evento</b></td>
+          <td>{{nombretema}}</td>
+          <td><b>Carga Horaria: </b><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="number" id="txt_carga_horaria" ng-model="count.Cantidad"  aria-invalid="false" (keyup)="controlCargaHoraria()" [value]="this.cargahorariaObs"></td>
+        </tr>
+        <tr>
+          <td><b>Aspirante:</b></td>
+          <td colspan="2">{{nombrePostulante}}</td>
+        </tr>
+        <tr>
+          <td><b>Cédula de Identidad:</b></td>
+          <td>{{cedulapostul}}</td>
+          <td><b>Teléfonos: </b>{{celuPostulante}}</td>
+        </tr>
+        <tr>
+          <td><b>Correo Electrónico:</b></td>
+          <td colspan="2">{{correoPostulante}}</td>
+        </tr>
+
+        </tbody></table>
+        <table class="table table-bordered">
+          <tbody><tr style="text-align: center;">
+            <td>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#usuarioModal" *ngIf="valorHV != ''"  ><i class="fa fa-file-pdf" title="Ver Hoja de vida" aria-label="Ver Hoja de vida" data-bs-toggle="modal" data-bs-target="#usuarioModal"></i> Hoja de vida</button>
+      </td>
+      <td>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#usuarioModalPres" *ngIf="valorPres != ''"><i class="fa fa-file-pdf" title="Modalidad Presencial " aria-label="Modalidad Presencial " data-bs-toggle="modal" data-bs-target="#usuarioModalPres"></i> Modalidad Presencial </button>
+      </td>
+      <td>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#usuarioModalVirt" *ngIf="valorVirt != ''"><i class="fa fa-file-pdf" title="Modalidad Virtual" aria-label="Modalidad Virtual" data-bs-toggle="modal" data-bs-target="#usuarioModalVirt"></i> Modalidad Virtual</button>
+      </td>
+    </tr>
+
+    </tbody></table>
+        <table class="table table-bordered">
+        <tbody><tr style="text-align: center;">
+          <td colspan="2" style="width: 28%;"><b>Parámetros de Calificación</b></td>
+          <td><b>Puntaje Establecido</b></td>
+          <td><b>Puntaje Obtenido</b></td>
+          <td><b>Observación</b></td>
+        </tr>
+        <tr>
+          <td style="width: 2%;"><b>1</b></td>
+          <td><b>Título afin al área</b></td>
+          <td><p style="font-size: smaller;"><b>10 pts Título de tercer niverl, 10 pts título de cuarto nivel</b> afin
+          a la tematica ; en caso de PH.D 10 pts adicionales al total</p></td>
+          <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" min="0" max="30" id="txtNota_titulo_afin" aria-invalid="false" placeholder="/30 pts" (keyup)="sumarNotaPostulante()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+          <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_titulo_afin" aria-invalid="false" (keyup)="pasarObservacion()"></td>
+        </tr>
+
+        <tr>
+          <td style="width: 2%;"><b>2</b></td>
+          <td><b>Experiencia como Instructor</b></td>
+          <td><p style="font-size: smaller;"><b>5 pts por curso, maximo 40 pts</b> <br>Equivalente a 8 certificados que avalen la experiencia</p></td>
+          <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_inst" aria-invalid="false" placeholder="/40 pts" (keyup)="sumarNotaPostulante()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+          <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_inst" aria-invalid="false" (keyup)="pasarObservacion()"></td>
+        </tr>
+
+        <tr>
+          <td style="width: 2%;"><b>3</b></td>
+          <td><b>Experiencia en uso de plataformas</b></td>
+          <td><p style="font-size: smaller;"><b>2 pts por evento o periodo académico, máximo 10 puntos</b> <br>Equivalente a 5 certificados que avalen la experiencia</p></td>
+          <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_platf" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulante()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+          <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_platf" aria-invalid="false" (keyup)="pasarObservacion()"></td>
+        </tr>
+
+        <tr>
+          <td style="width: 2%;"><b>4</b></td>
+          <td><b>Experiencia en ejercicio laboral</b></td>
+          <td><p style="font-size: smaller;"><b>5 pts por año, máximo 20 pts</b> <br>Equivalente a 4 años que avalen la experiencia</p></td>
+          <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_labor" aria-invalid="false" placeholder="/20 pts" (keyup)="sumarNotaPostulante()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+          <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_labor" aria-invalid="false" (keyup)="pasarObservacion()"></td>
+        </tr>
+
+        <tr>
+          <td style="width: 2%;"><b>5</b></td>
+          <td><b>Actualización en el área</b></td>
+          <td><p style="font-size: smaller;"><b>2 pts por evento académico, máximo 10 puntos</b> Equivalente a 5 certificados que avalen la capacitación</p></td>
+          <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_actlz_area" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulante()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+          <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_actlz_area" aria-invalid="false" (keyup)="pasarObservacion()"></td>
+        </tr>
+        <tr>
+          <td colspan="3" style="text-align: right;"><b style="text-align: right;">Total del Puntaje de Mérito</b></td>
+          <td colspan="2">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalpuntaje}} puntos</b></td>
+          </tr>
+
+        </tbody>
+      </table>
+
+              <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                  <textarea class="form-control text-center" type="text" id="txtObservacion_adicional" aria-invalid="false" placeholder="Observación adicional"></textarea></div>
+
+
+          <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+            <button type="button" name="" id="btnCancelar" class="btn btn-danger" (click)="cancelarcalificarVista()"
+               ><i class="icon fa fa-arrow-left" title="Regresar" aria-label="Regresar a Datos Personales" ></i> Cancelar</button>
+                <a><button type="submit" class="btn btn-success" (click)="registrarCalificacionPostulante()" ><i class="icon fa fa-save" title="Calificar" aria-label="Calificar Postulante"></i> Calificar</button></a>
+
+        </div>
+        <br>
+      </div><!-- Fin de la vista calificar-->
+
+      <div *ngIf="viewreCalificar == true">
+        <!-- Modal hoja de vida-->
+
+      <div class="modal" id="usuarioModal" tabindex="-1" aria-labelledby="usuarioModalModalLabel" aria-hidden="true" >
+      <div class="modal-dialog">
+         <div class="modal-content">
+
+           <div class="modal-body">
+
+                   <form>
+
+
+                       <div class="card shadow-lg border-0 rounded-lg mt-10">
+                         <iframe [src]='valorHVpdf' style="width:850px; height:600px;" frameborder="0"></iframe></div>
+                         <br>
+                         <div class="card shadow-lg border-0 rounded-lg mt-10">
+                           <table class="table table-bordered">
+                             <tbody><tr style="text-align: center;">
+                               <td colspan="2" style="width: 38%;"><b>Parámetros de Calificación</b></td>
+                               <td><b>Puntaje Obtenido</b></td>
+                               <td><b>Observación</b></td>
+                             </tr>
+                             <tr>
+                               <td style="width: 2%;"><b>1</b></td>
+                               <td><b>Título afin al área</b></td>
+                               <td><input value="{{tit_areaN}}" class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" min="0" max="30" id="txtNota_titulo_afinHV_re" aria-invalid="false" placeholder="/30 pts" (keyup)="sumarNotaPostulanteVentHV_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                               <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_titulo_afinHV_re" aria-invalid="false" (keyup)="pasarObservacionHV_re()"></td>
+                             </tr>
+
+                             <tr>
+                               <td style="width: 2%;"><b>2</b></td>
+                               <td><b>Experiencia como Instructor</b></td>
+                               <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_instHV_re" aria-invalid="false" placeholder="/40 pts" (keyup)="sumarNotaPostulanteVentHV_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                               <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_instHV_re" aria-invalid="false" (keyup)="pasarObservacionHV_re()"></td>
+                             </tr>
+
+                             <tr>
+                               <td style="width: 2%;"><b>3</b></td>
+                               <td><b>Experiencia en uso de plataformas</b></td>
+                               <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_platfHV_re" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulanteVentHV_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                               <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_platfHV_re" aria-invalid="false" (keyup)="pasarObservacionHV_re()"></td>
+                             </tr>
+
+                             <tr>
+                               <td style="width: 2%;"><b>4</b></td>
+                               <td><b>Experiencia en ejercicio laboral</b></td>
+                               <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_laborHV_re" aria-invalid="false" placeholder="/20 pts" (keyup)="sumarNotaPostulanteVentHV_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                               <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_laborHV_re" aria-invalid="false" (keyup)="pasarObservacionHV_re()"></td>
+                             </tr>
+
+                             <tr>
+                               <td style="width: 2%;"><b>5</b></td>
+                               <td><b>Actualización en el área</b></td>
+                               <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_actlz_areaHV_re" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulanteVentHV_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                               <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_actlz_areaHV_re" aria-invalid="false" (keyup)="pasarObservacionHV_re()"></td>
+                             </tr>
+                             <tr>
+                               <td colspan="2" style="text-align: right;"><b style="text-align: right;">Total del Puntaje de Mérito</b></td>
+                               <td colspan="2">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalpuntajere}} puntos</b></td>
+                               </tr>
+
+                             </tbody>
+                           </table>
+
+                       </div>
+
+
+                   </form>
+             </div>
+         </div>
+
+               </div>
+           </div>
+
+             <!-- Modal Modalidad Presencial -->
+        <div class="modal fade" id="usuarioModalPres" tabindex="-1" aria-labelledby="usuarioModalModalLabelPres" aria-hidden="true">
+         <div class="modal-dialog">
+           <div class="modal-content">
+             <div class="modal-body">
+
+               <form>
+
+
+                   <div class="card shadow-lg border-0 rounded-lg mt-10">
+             <iframe [src]='valorPrespdf' style="width:850px; height:700px;" frameborder="0"></iframe></div>
+             <br>
+             <div class="card shadow-lg border-0 rounded-lg mt-10">
+               <table class="table table-bordered">
+                 <tbody><tr style="text-align: center;">
+                   <td colspan="2" style="width: 38%;"><b>Parámetros de Calificación</b></td>
+                   <td><b>Puntaje Obtenido</b></td>
+                   <td><b>Observación</b></td>
+                 </tr>
+                 <tr>
+                   <td style="width: 2%;"><b>1</b></td>
+                   <td><b>Título afin al área</b></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" min="0" max="30" id="txtNota_titulo_afinPres_re" aria-invalid="false" placeholder="/30 pts" (keyup)="sumarNotaPostulanteVentPres_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_titulo_afinPres_re" aria-invalid="false" (keyup)="pasarObservacionPres_re()"></td>
+                 </tr>
+
+                 <tr>
+                   <td style="width: 2%;"><b>2</b></td>
+                   <td><b>Experiencia como Instructor</b></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_instPres_re" aria-invalid="false" placeholder="/40 pts" (keyup)="sumarNotaPostulanteVentPres_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_instPres_re" aria-invalid="false" (keyup)="pasarObservacionPres_re()"></td>
+                 </tr>
+
+                 <tr>
+                   <td style="width: 2%;"><b>3</b></td>
+                   <td><b>Experiencia en uso de plataformas</b></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_platfPres_re" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulanteVentPres_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_platfPres_re" aria-invalid="false" (keyup)="pasarObservacionPres_re()"></td>
+                 </tr>
+
+                 <tr>
+                   <td style="width: 2%;"><b>4</b></td>
+                   <td><b>Experiencia en ejercicio laboral</b></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_laborPres_re" aria-invalid="false" placeholder="/20 pts" (keyup)="sumarNotaPostulanteVentPres_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_laborPres_re" aria-invalid="false" (keyup)="pasarObservacionPres_re()"></td>
+                 </tr>
+
+                 <tr>
+                   <td style="width: 2%;"><b>5</b></td>
+                   <td><b>Actualización en el área</b></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_actlz_areaPres_re" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulanteVentPres_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_actlz_areaPres_re" aria-invalid="false" (keyup)="pasarObservacionPres_re()"></td>
+                 </tr>
+                 <tr>
+                   <td colspan="2" style="text-align: right;"><b style="text-align: right;">Total del Puntaje de Mérito</b></td>
+                   <td colspan="2">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalpuntajere}} puntos</b></td>
+                   </tr>
+
+                 </tbody>
+               </table>
+           </div>
+
+
+                 </form>
+     </div>
+             </div>
+
+                 </div>
+
+             </div>
+
+             <!-- Modal Modalidad Virtual -->
+        <div class="modal fade" id="usuarioModalVirt" tabindex="-1" aria-labelledby="usuarioModalModalLabelVirt" aria-hidden="true">
+         <div class="modal-dialog">
+           <div class="modal-content">
+             <div class="modal-body">
+
+               <form>
+
+
+                   <div class="card shadow-lg border-0 rounded-lg mt-10">
+             <iframe [src]='valorVirtpdf' style="width:850px; height:700px;" frameborder="0"></iframe></div>
+             <br>
+             <div class="card shadow-lg border-0 rounded-lg mt-10">
+               <table class="table table-bordered">
+                 <tbody><tr style="text-align: center;">
+                   <td colspan="2" style="width: 38%;"><b>Parámetros de Calificación</b></td>
+                   <td><b>Puntaje Obtenido</b></td>
+                   <td><b>Observación</b></td>
+                 </tr>
+                 <tr>
+                   <td style="width: 2%;"><b>1</b></td>
+                   <td><b>Título afin al área</b></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" min="0" max="30" id="txtNota_titulo_afinVirt_re" aria-invalid="false" placeholder="/30 pts" (keyup)="sumarNotaPostulanteVentVirt_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_titulo_afinVirt_re" aria-invalid="false" (keyup)="pasarObservacionVirt_re()"></td>
+                 </tr>
+
+                 <tr>
+                   <td style="width: 2%;"><b>2</b></td>
+                   <td><b>Experiencia como Instructor</b></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_instVirt_re" aria-invalid="false" placeholder="/40 pts" (keyup)="sumarNotaPostulanteVentVirt_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_instVirt_re" aria-invalid="false" (keyup)="pasarObservacionVirt_re()"></td>
+                 </tr>
+
+                 <tr>
+                   <td style="width: 2%;"><b>3</b></td>
+                   <td><b>Experiencia en uso de plataformas</b></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_platfVirt_re" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulanteVentVirt_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_platfVirt_re" aria-invalid="false" (keyup)="pasarObservacionVirt_re()"></td>
+                 </tr>
+
+                 <tr>
+                   <td style="width: 2%;"><b>4</b></td>
+                   <td><b>Experiencia en ejercicio laboral</b></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_laborVirt_re" aria-invalid="false" placeholder="/20 pts" (keyup)="sumarNotaPostulanteVentVirt_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_laborVirt_re" aria-invalid="false" (keyup)="pasarObservacionVirt_re()"></td>
+                 </tr>
+
+                 <tr>
+                   <td style="width: 2%;"><b>5</b></td>
+                   <td><b>Actualización en el área</b></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_actlz_areaVirt_re" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulanteVentVirt_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+                   <td><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_actlz_areaVirt_re" aria-invalid="false" (keyup)="pasarObservacionVirt_re()"></td>
+                 </tr>
+                 <tr>
+                   <td colspan="2" style="text-align: right;"><b style="text-align: right;">Total del Puntaje de Mérito</b></td>
+                   <td colspan="2">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalpuntajere}} puntos</b></td>
+                   </tr>
+
+                 </tbody>
+               </table>
+           </div>
+
+
+                 </form>
+               </div>
+           </div>
+                 </div>
+
+             </div>
+     <table class="table table-bordered">
+     <tbody><tr>
+       <td><b>Nombre del Evento</b></td>
+       <td>{{nombretema}}</td>
+       <td><b>Carga Horaria: </b><input value="{{carga_horaN}}" class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="number" id="txt_carga_horaria_re" ng-model="count.Cantidad"  aria-invalid="false" (keyup)="controlCargaHoraria()"></td>
+     </tr>
+     <tr>
+       <td><b>Aspirante:</b></td>
+       <td colspan="2">{{nombreNotaPostulante}}</td>
+     </tr>
+     <tr>
+       <td><b>Cédula de Identidad:</b></td>
+       <td>{{cedulapostul}}</td>
+       <td><b>Teléfonos: </b>{{celuNotaPostulante}}</td>
+     </tr>
+     <tr>
+       <td><b>Correo Electrónico:</b></td>
+       <td colspan="2">{{correoNotaPostulante}}</td>
+     </tr>
+
+     </tbody></table>
+     <table class="table table-bordered">
+       <tbody><tr style="text-align: center;">
+         <td>
+     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#usuarioModal" *ngIf="valorHV != ''"  ><i class="fa fa-file-pdf" title="Ver Hoja de vida" aria-label="Ver Hoja de vida" data-bs-toggle="modal" data-bs-target="#usuarioModal"></i> Hoja de vida</button>
+   </td>
+   <td>
+     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#usuarioModalPres" *ngIf="valorPres != ''"><i class="fa fa-file-pdf" title="Modalidad Presencial " aria-label="Modalidad Presencial " data-bs-toggle="modal" data-bs-target="#usuarioModalPres"></i> Modalidad Presencial </button>
+   </td>
+   <td>
+     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#usuarioModalVirt" *ngIf="valorVirt != ''"><i class="fa fa-file-pdf" title="Modalidad Virtual" aria-label="Modalidad Virtual" data-bs-toggle="modal" data-bs-target="#usuarioModalVirt"></i> Modalidad Virtual</button>
+   </td>
+ </tr>
+
+ </tbody></table>
+     <table class="table table-bordered">
+     <tbody><tr style="text-align: center;">
+       <td colspan="2" style="width: 28%;"><b>Parámetros de Calificación</b></td>
+       <td><b>Puntaje Establecido</b></td>
+       <td><b>Puntaje Obtenido</b></td>
+       <td><b>Observación</b></td>
+     </tr>
+     <tr>
+       <td style="width: 2%;"><b>1</b></td>
+       <td><b>Título afin al área</b></td>
+       <td><p style="font-size: smaller;"><b>10 pts Título de tercer niverl, 10 pts título de cuarto nivel</b> afin
+       a la tematica ; en caso de PH.D 10 pts adicionales al total</p></td>
+       <td><input value="{{tit_areaN}}" class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" min="0" max="30" id="txtNota_titulo_afin_re" aria-invalid="false" placeholder="/30 pts" (keyup)="sumarNotaPostulante_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+       <td><input value="{{tit_observacionN}}" class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_titulo_afin_re" aria-invalid="false" (keyup)="pasarObservacion_re()"></td>
+     </tr>
+
+     <tr>
+       <td style="width: 2%;"><b>2</b></td>
+       <td><b>Experiencia como Instructor</b></td>
+       <td><p style="font-size: smaller;"><b>5 pts por curso, maximo 40 pts</b> <br>Equivalente a 8 certificados que avalen la experiencia</p></td>
+       <td><input value="{{exp_instructorN}}" class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_inst_re" aria-invalid="false" placeholder="/40 pts" (keyup)="sumarNotaPostulante_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+       <td><input value="{{exp_inst_observacionN}}" class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_inst_re" aria-invalid="false" (keyup)="pasarObservacion_re()"></td>
+     </tr>
+
+     <tr>
+       <td style="width: 2%;"><b>3</b></td>
+       <td><b>Experiencia en uso de plataformas</b></td>
+       <td><p style="font-size: smaller;"><b>2 pts por evento o periodo académico, máximo 10 puntos</b> <br>Equivalente a 5 certificados que avalen la experiencia</p></td>
+       <td><input value="{{exp_plataformasN}}" class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_platf_re" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulante_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+       <td><input value="{{exp_platf_observacionN}}" class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_platf_re" aria-invalid="false" (keyup)="pasarObservacion_re()"></td>
+     </tr>
+
+     <tr>
+       <td style="width: 2%;"><b>4</b></td>
+       <td><b>Experiencia en ejercicio laboral</b></td>
+       <td><p style="font-size: smaller;"><b>5 pts por año, máximo 20 pts</b> <br>Equivalente a 4 años que avalen la experiencia</p></td>
+       <td><input value="{{exp_laboralN}}" class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_exper_labor_re" aria-invalid="false" placeholder="/20 pts" (keyup)="sumarNotaPostulante_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+       <td><input value="{{exp_lab_observacionN}}" class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_exper_labor_re" aria-invalid="false" (keyup)="pasarObservacion_re()"></td>
+     </tr>
+
+     <tr>
+       <td style="width: 2%;"><b>5</b></td>
+       <td><b>Actualización en el área</b></td>
+       <td><p style="font-size: smaller;"><b>2 pts por evento académico, máximo 10 puntos</b> Equivalente a 5 certificados que avalen la capacitación</p></td>
+       <td><input value="{{act_areaN}}" class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtNota_actlz_area_re" aria-invalid="false" placeholder="/10 pts" (keyup)="sumarNotaPostulante_re()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'></td>
+       <td><input value="{{act_area_observacionN}}" class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" id="txtObservacion_actlz_area_re" aria-invalid="false" (keyup)="pasarObservacion_re()"></td>
+     </tr>
+     <tr>
+       <td colspan="3" style="text-align: right;"><b style="text-align: right;">Total del Puntaje de Mérito</b></td>
+       <td colspan="2">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>{{totalpuntajere}} puntos</b></td>
+       </tr>
+
+     </tbody>
+   </table>
+
+           <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+               <textarea class="form-control text-center" type="text" id="txtObservacion_adicional_re" aria-invalid="false" placeholder="Observación adicional"></textarea></div>
+
+
+       <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+         <button type="button" name="" id="btnCancelar_re" class="btn btn-danger" (click)="cancelarcalificarVista()"
+            ><i class="icon fa fa-arrow-left" title="Regresar" aria-label="Regresar a Datos Personales" ></i> Cancelar</button>
+             <a><button type="submit" class="btn btn-success" (click)="actualizarCalificacionPostulante()" ><i class="icon fa fa-save" title="Calificar" aria-label="Calificar Postulante"></i> Calificar</button></a>
+
+     </div>
+     <br>
+   </div><!-- Fin de la vista recalificar-->
+   <!--Hoja de vida en principal-->
+
+
+<!-- Vista ver calificacion-->
+      <div *ngIf="viewverCalificacion == true">
+        <!-- Modal hoja de vida-->
+        <div class="modal fade" id="usuarioModal" tabindex="-1" aria-labelledby="usuarioModalModalLabel" aria-hidden="true">
+         <div class="modal-dialog">
+           <div class="modal-content">
+             <iframe [src]='valorHVpdf' style="width:850px; height:700px;" frameborder="0"></iframe>
+
+             </div>
+
+                 </div>
+
+             </div>
+
+             <!-- Modal Modalidad Presencial -->
+        <div class="modal fade" id="usuarioModalPres" tabindex="-1" aria-labelledby="usuarioModalModalLabelPres" aria-hidden="true">
+         <div class="modal-dialog">
+           <div class="modal-content">
+             <iframe [src]='valorPrespdf' style="width:850px; height:700px;" frameborder="0"></iframe>
+
+             </div>
+
+                 </div>
+
+             </div>
+
+             <!-- Modal Modalidad Virtual -->
+        <div class="modal fade" id="usuarioModalVirt" tabindex="-1" aria-labelledby="usuarioModalModalLabelVirt" aria-hidden="true">
+         <div class="modal-dialog">
+           <div class="modal-content">
+             <iframe [src]='valorVirtpdf' style="width:850px; height:700px;" frameborder="0"></iframe>
+
+             </div>
+
+                 </div>
+
+             </div>
+
+
+
+
+
+     <table class="table table-bordered">
+     <tbody><tr>
+       <td><b>Nombre del Evento</b></td>
+       <td>{{nombretema}}</td>
+       <td><b>Carga Horaria: </b>{{carga_horaN}}</td>
+     </tr>
+     <tr>
+       <td><b>Aspirante:</b></td>
+       <td colspan="2">{{nombreNotaPostulante}}</td>
+     </tr>
+     <tr>
+       <td><b>Cédula de Identidad:</b></td>
+       <td>{{cedulaNotapostul}}</td>
+       <td><b>Teléfonos: </b>{{celuNotaPostulante}}</td>
+     </tr>
+     <tr>
+       <td><b>Correo Electrónico:</b></td>
+       <td colspan="2">{{correoNotaPostulante}}</td>
+     </tr>
+
+     </tbody></table>
+     <table class="table table-bordered">
+       <tbody><tr style="text-align: center;">
+         <td>
+     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#usuarioModal" *ngIf="valorHV != ''"><i class="fa fa-file-pdf" title="Ver Hoja de vida" aria-label="Ver Hoja de vida" data-bs-toggle="modal" data-bs-target="#usuarioModal"></i> Hoja de vida</button>
+   </td>
+   <td>
+     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#usuarioModalPres" *ngIf="valorPres != ''"><i class="fa fa-file-pdf" title="Modalidad Presencial " aria-label="Modalidad Presencial " data-bs-toggle="modal" data-bs-target="#usuarioModalPres"></i> Modalidad Presencial </button>
+   </td>
+   <td>
+     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#usuarioModalVirt" *ngIf="valorVirt != ''"><i class="fa fa-file-pdf" title="Modalidad Virtual" aria-label="Modalidad Virtual" data-bs-toggle="modal" data-bs-target="#usuarioModalVirt"></i> Modalidad Virtual</button>
+   </td>
+ </tr>
+
+ </tbody></table>
+     <table class="table table-bordered">
+     <tbody><tr style="text-align: center;">
+       <td colspan="2" style="width: 28%;"><b>Parámetros de Calificación</b></td>
+       <td><b>Puntaje Establecido</b></td>
+       <td><b>Puntaje Obtenido</b></td>
+       <td><b>Observación</b></td>
+     </tr>
+     <tr>
+       <td style="width: 2%;"><b>1</b></td>
+       <td><b>Título afin al área</b></td>
+       <td><p style="font-size: smaller;"><b>10 pts Título de tercer niverl, 10 pts título de cuarto nivel</b> afin
+       a la tematica ; en caso de PH.D 10 pts adicionales al total</p></td>
+       <td>{{tit_areaN}}</td>
+       <td>{{tit_observacionN}}</td>
+     </tr>
+
+     <tr>
+       <td style="width: 2%;"><b>2</b></td>
+       <td><b>Experiencia como Instructor</b></td>
+       <td><p style="font-size: smaller;"><b>5 pts por curso, maximo 40 pts</b> <br>Equivalente a 8 certificados que avalen la experiencia</p></td>
+       <td>{{exp_instructorN}}</td>
+       <td>{{exp_inst_observacionN}}</td>
+     </tr>
+
+     <tr>
+       <td style="width: 2%;"><b>3</b></td>
+       <td><b>Experiencia en uso de plataformas</b></td>
+       <td><p style="font-size: smaller;"><b>2 pts por evento o periodo académico, máximo 10 puntos</b> <br>Equivalente a 5 certificados que avalen la experiencia</p></td>
+       <td>{{exp_plataformasN}}</td>
+       <td>{{exp_platf_observacionN}}</td>
+     </tr>
+
+     <tr>
+       <td style="width: 2%;"><b>4</b></td>
+       <td><b>Experiencia en ejercicio laboral</b></td>
+       <td><p style="font-size: smaller;"><b>5 pts por año, máximo 20 pts</b> <br>Equivalente a 4 años que avalen la experiencia</p></td>
+       <td>{{exp_laboralN}}</td>
+       <td>{{exp_lab_observacionN}}</td>
+     </tr>
+
+     <tr>
+       <td style="width: 2%;"><b>5</b></td>
+       <td><b>Actualización en el área</b></td>
+       <td><p style="font-size: smaller;"><b>2 pts por evento académico, máximo 10 puntos</b> Equivalente a 5 certificados que avalen la capacitación</p></td>
+       <td>{{act_areaN}}</td>
+       <td>{{act_area_observacionN}}</td>
+     </tr>
+     <tr>
+       <td colspan="3" style="text-align: right;"><b style="text-align: right;">Total del Puntaje de Mérito</b></td>
+       <td colspan="2">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>{{total_postulanteN}} puntos</b></td>
+       </tr>
+
+     </tbody>
+   </table>
+       <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+         <button type="button" name="" id="btnCancelar" class="btn btn-danger" (click)="cancelarcalificarVista()"
+            ><i class="icon fa fa-arrow-left" title="Regresar" aria-label="Regresar a Datos Personales" ></i> Regresar</button>
+
+     </div>
+     <br>
+   </div>
+
+
+          <div class="card-footer text-center py-3">
+
+          </div>
+      </div>
+  </div>
+</div>
+</div>
+</div>
+</main>
+
+</div>
+
+
+                      <!-- Modal notificacion Entrevista-->
+                      <div class="modal fade" id="notificarEntrevista" tabindex="-1" aria-labelledby="notificarEntrevista" aria-hidden="true">
+                        <div class="modal-dialog">
+                          <div class="modal-content">
+                            <div class="modal-header" style="text-align: center;">
+                              <h5 class="modal-title text-danger" id="notificarEntrevista" style="text-align: center;">OBSERVACIÓN DE LA TEMÁTICA</h5>
+                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+
+                                    <form>
+
+
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Fecha de elaboración</label>
+                                          <input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="date" id="txt_fechaelabora" ng-model="count.Cantidad"  aria-invalid="false">
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Carga Horaria</label>
+                                          <input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="number" id="txt_carga_horariaobs" ng-model="count.Cantidad"  aria-invalid="false" (keyup)="controlCargaHorariaObs()">
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Observación</label>
+                                          <textarea class="form-control text-center" type="text" id="txtObservacion_tema" aria-invalid="false" placeholder="Observación adicional"></textarea>
+                                        </div>
+                                        <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                                            <a class="btn btn-warning"   data-bs-dismiss="modal" >Cancelar</a>
+                                            <a class="btn btn-primary"  data-bs-dismiss="modal" (click)="onClickGuardarObservacion()" >Guardar</a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                                </div>
+                            </div>
+
+</body>
+
+<style>
+  /* TARJETAS GENERALES */
+.card-filtros, .card-acciones {
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 15px;
+}
+
+/* CONTADORES */
+.resumen-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dato {
+  background: #f4f7fc;
+  padding: 8px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.label {
+  font-size: 15px;
+  color: #777;
+}
+
+.valor {
+  font-size: 20px;
+  font-weight: bold;
+  color: #0d2c6c;
+}
+
+
+/* BOTONES */
+.btn {
+  border-radius: 8px;
+}
+
+
+
+</style>

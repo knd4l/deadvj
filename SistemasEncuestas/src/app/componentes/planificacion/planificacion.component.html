@@ -1,0 +1,338 @@
+<app-menu></app-menu>
+<body class="sb-nav-fixed">
+
+  <div id="layoutSidenav_content">
+
+    <main>
+      <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-25">
+                <div class="card shadow-lg border-0 rounded-lg mt-10">
+                    <div class="card-header"><h3 class="text-center font-weight-light my-6"><b>SEGUIMIENTO AL INSTRUCTOR</b>
+                    </h3></div>
+                    <div class="card-body">
+
+          <table class="table table-bordered">
+          <tbody><tr>
+            <td><b>Nº Registros</b></td>
+            <td><b>Temática</b></td>
+          </tr>
+          <tr>
+            <td>
+                <b><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" ng-model="count.Cantidad" readonly="" aria-invalid="false" value="{{totalpostulantes}}"></b>
+            </td>
+            <td>
+                <select class="form-control ng-valid ng-not-empty ng-dirty ng-valid-parse ng-touched"  id="cmbtematica" ng-model="nombretema" ng-change="paginacion(0,tematica.Codigo,cmbDocente,cmbExperiencia);" aria-invalid="false"  (change)="consultaporSeleccion()" >
+                   <option value="">- Seleccione -</option>
+                    <option *ngFor="let temas of tematicas" [value]="temas.temid+'-'+temas.temnombre"  >{{temas.temnombre}}
+                    </option>
+                </select>
+            </td>
+          </tr>
+          </tbody></table>
+
+
+          <div class="table-responsive col-lg-12">
+            <table class="table table-bordered" style="font-size:10px;text-align: center;">
+              <thead _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" style="background: #0d2c6c;
+              color: white;">
+                <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" style="text-align: center;">
+
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 10%;">
+                        <a >Documento</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 25%;">
+                        <a >Postulante</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 14%;">
+                        <a >Nota</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 14%;">
+                        <a >Fecha de envio</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 16%;">
+                        <a >Medio</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 16%;">
+                        <a >Fecha devolución</a></th>
+                        <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 15%;">
+                          <a >Medio devolución</a></th>
+                        <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 15%;">
+                          <a >Fecha seguimiento</a></th>
+                        <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 15%;">
+                        <a >Medio seguimiento</a></th>
+
+
+                </tr>
+            </thead>
+            <tbody _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+              <tr _ngcontent-wnl-c51="" *ngFor="let usuario of users;">
+
+                  <td _ngcontent-wnl-c51="">{{usuario.identificacion}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.nombres}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.tutem_nota_final}} puntos</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.tutem_plan_envio_fecha}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.tutem_plan_envio_medio}}</td>
+                  <td _ngcontent-wnl-c51="" >{{usuario.tutem_plan_devol_fecha}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.tutem_plan_devol_medio}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.tutem_plan_segui_fecha}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.tutem_plan_segui_medio}}</td>
+
+
+              </tr>
+          </tbody>
+            </table>
+
+
+
+        </div>
+
+
+     <div class="d-flex align-items-right justify-content-between mt-8 mb-0">
+      <button *ngIf="this.nombrepostulante" type="button" id="notififcar"
+      (click)="onClickenviar()" class="btn btn-secondary"  data-bs-toggle="modal" data-bs-target="#envio" >Envio<i class="fa fa-edit fa-fw"></i></button>
+      <button *ngIf="this.nombrepostulante" type="button" id="devolucionBTN"
+      (click)="onClickdevolver()" class="btn btn-secondary"  data-bs-toggle="modal" data-bs-target="#devolucion" >Devolución<i class="icon fa fa-edit fa-fw"></i></button>
+      <button *ngIf="this.nombrepostulante" type="button" id="calificar"
+      (click)="onClickseguimiento()" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#seguimiento" >Seguimiento<i class="icon fa fa-edit fa-fw" aria-hidden="true"></i></button>
+
+
+    </div>
+    </div>
+
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+</div>
+
+                      <!-- Modal envio -->
+                      <div class="modal fade" id="envio" tabindex="-1" aria-labelledby="envio" aria-hidden="true">
+                        <div class="modal-dialog">
+                          <div class="modal-content">
+                            <div class="modal-header" style="text-align: center;">
+                              <h5 class="modal-title text-danger" id="envio" style="text-align: center;">PLANIFICACIÓN ENVIO</h5>
+                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+
+                                    <form>
+                                      <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                        <label class="col-sm-3">Aspirante</label>
+                                          <input  class="form-control"  id="txt_asprirante_envio" type="text" placeholder="Aspirante" disabled="true" />&nbsp;&nbsp;
+
+                                      </div>
+
+
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Fecha</label>
+                                            <input  class="form-control"  id="txt_fech_envio" type="date" placeholder="Fecha de envio" />
+
+
+                                        </div>
+
+
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Medio</label>
+                                            <input class="form-control" id="txt_medio_envio" type="text" placeholder="Medio de envio" oninput="javascript:this.value=this.value.toUpperCase();"/>
+
+                                        </div>
+
+                                        <div class="modal-header" style="text-align: center;">
+                                        </div>
+
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <div class="table-responsive col-lg-12">
+                                            <table class="table table-bordered" style="font-size:12px;text-align: center;">
+                                              <thead _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                                <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" style="text-align: center;">
+
+                                                  <th colspan="4" _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 10%;">
+                                                      <a >CRONOGRAMA</a></th>
+
+                                              </tr>
+                                                <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" style="text-align: center;">
+
+                                                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 5%;">
+                                                        <a >N°</a></th>
+                                                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 30%;">
+                                                        <a >Detalle</a></th>
+                                                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 40%;">
+                                                        <a >Responsable</a></th>
+                                                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 5%;">
+                                                        <a >Fecha</a></th>
+
+
+
+                                                </tr>
+                                            </thead>
+                                            <tbody _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                              <tr _ngcontent-wnl-c51="">
+
+                                                  <td _ngcontent-wnl-c51="" >1</td>
+                                                  <td _ngcontent-wnl-c51="" style="text-align: left;">Recepción de la Ficha de Planificación</td>
+                                                  <td _ngcontent-wnl-c51=""><input class="form-control" id="txt_uno_responsable" type="text" placeholder="Responsable" /></td>
+                                                  <td _ngcontent-wnl-c51=""><input  class="form-control"  id="txt_uno_fecha" type="date" placeholder="Fecha de envio"/><br>
+                                                    <input  class="form-control"  id="txt_uno_fechah" type="date" placeholder="Fecha de envio"/></td>
+
+                                              </tr>
+                                              <tr _ngcontent-wnl-c51="">
+
+                                                <td _ngcontent-wnl-c51="">2</td>
+                                                <td _ngcontent-wnl-c51="" style="text-align: left;">1ra revisión de la Ficha de Planificación</td>
+                                                <td _ngcontent-wnl-c51=""><input class="form-control" id="txt_dos_responsable" type="text" placeholder="Responsable" /></td>
+                                                <td _ngcontent-wnl-c51=""><input  class="form-control"  id="txt_dos_fecha" type="date" placeholder="Fecha de envio"/><br>
+                                                  <input  class="form-control"  id="txt_dos_fechah" type="date" placeholder="Fecha de envio"/></td>
+
+                                            </tr>
+                                            <tr _ngcontent-wnl-c51="" >
+
+                                                  <td _ngcontent-wnl-c51="">3</td>
+                                                  <td _ngcontent-wnl-c51="">Cambios</td>
+                                                  <td _ngcontent-wnl-c51=""><input class="form-control" id="txt_tres_responsable" type="text" placeholder="Responsable" /></td>
+                                                  <td _ngcontent-wnl-c51=""><input  class="form-control"  id="txt_tres_fecha" type="date" placeholder="Fecha de envio"/><br>
+                                                    <input  class="form-control"  id="txt_tres_fechah" type="date" placeholder="Fecha de envio"/></td>
+
+                                              </tr>
+                                              <tr _ngcontent-wnl-c51="" >
+
+                                                  <td _ngcontent-wnl-c51="">4</td>
+                                                  <td _ngcontent-wnl-c51="" style="text-align: left;">2da revisión de la Ficha de Planificación</td>
+                                                  <td _ngcontent-wnl-c51=""><input class="form-control" id="txt_cuatro_responsable" type="text" placeholder="Responsable" /></td>
+                                                  <td _ngcontent-wnl-c51=""><input  class="form-control"  id="txt_cuatro_fecha" type="date" placeholder="Fecha de envio"/><br>
+                                                    <input  class="form-control"  id="txt_cuatro_fechah" type="date" placeholder="Fecha de envio"/></td>
+
+                                              </tr>
+                                              <tr _ngcontent-wnl-c51="" >
+
+                                                  <td _ngcontent-wnl-c51="">5</td>
+                                                  <td _ngcontent-wnl-c51="">Cambios</td>
+                                                  <td _ngcontent-wnl-c51=""><input class="form-control" id="txt_cinco_responsable" type="text" placeholder="Responsable" /></td>
+                                                  <td _ngcontent-wnl-c51=""><input  class="form-control"  id="txt_cinco_fecha" type="date" placeholder="Fecha de envio"/><br>
+                                                    <input  class="form-control"  id="txt_cinco_fechah" type="date" placeholder="Fecha de envio"/></td>
+
+                                              </tr>
+                                              <tr _ngcontent-wnl-c51="">
+
+                                                  <td _ngcontent-wnl-c51="">6</td>
+                                                  <td _ngcontent-wnl-c51="" style="text-align: left;">Revisión, aprobación y firma de la Ficha de Planificación</td>
+                                                  <td _ngcontent-wnl-c51=""><input class="form-control" id="txt_seis_responsable" type="text" placeholder="Responsable" /></td>
+                                                  <td _ngcontent-wnl-c51=""><input  class="form-control"  id="txt_seis_fecha" type="date" placeholder="Fecha de envio"/><br>
+                                                    <input  class="form-control"  id="txt_seis_fechah" type="date" placeholder="Fecha de envio"/></td>
+
+                                              </tr>
+                                          </tbody>
+                                            </table>
+
+
+
+                                        </div>
+
+                                        </div>
+
+
+
+                                        <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                                            <a class="btn btn-warning"   data-bs-dismiss="modal" >Cancelar</a>
+                                            <a class="btn btn-primary"  data-bs-dismiss="modal" (click)="onClickGuardarEnvio()" >Guardar</a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                                </div>
+                            </div>
+
+
+                                                  <!-- Modal devolucion-->
+                      <div class="modal fade" id="devolucion" tabindex="-1" aria-labelledby="devolucion" aria-hidden="true">
+                        <div class="modal-dialog">
+                          <div class="modal-content">
+                            <div class="modal-header" style="text-align: center;">
+                              <h5 class="modal-title text-danger" id="devolucion" style="text-align: center;">PLANIFICACIÓN DEVOLUCIÓN</h5>
+                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+
+                                    <form>
+                                      <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                        <label class="col-sm-3">Aspirante</label>
+                                          <input  class="form-control"  id="txt_asprirante_devolucion" type="text" placeholder="Aspirante" disabled="true" />&nbsp;&nbsp;
+
+                                      </div>
+
+                                         <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Fecha</label>
+                                            <input  class="form-control"  id="txt_fechadevolucion" type="date" placeholder="Fecha"/>
+
+                                        </div>
+
+
+
+
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Medio</label>
+                                            <input class="form-control" id="txt_medio_devolucion" type="text" placeholder="Medio de envio"  oninput="javascript:this.value=this.value.toUpperCase();"/>
+
+                                        </div>
+
+
+                                        <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                                            <a class="btn btn-warning"   data-bs-dismiss="modal" >Cancelar</a>
+                                            <a class="btn btn-primary"  data-bs-dismiss="modal" (click)="onClickGuardarDevolucion()" >Guardar</a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                                </div>
+                            </div>
+
+
+                      <!-- Modal seguimiento-->
+                      <div class="modal fade" id="seguimiento" tabindex="-1" aria-labelledby="seguimiento" aria-hidden="true">
+                        <div class="modal-dialog">
+                          <div class="modal-content">
+                            <div class="modal-header" style="text-align: center;">
+                              <h5 class="modal-title text-danger" id="seguimiento" style="text-align: center;">PLANIFICACIÓN SEGUIMIENTO</h5>
+                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+
+                                    <form>
+
+                                         <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Aspirante</label>
+                                            <input  class="form-control"  id="txt_asprirante_seguim" type="text" placeholder="Aspirante" disabled="true" />
+
+
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Fecha</label>
+                                          <input  class="form-control"  id="txt_fech_seguim" type="date" placeholder="Fecha"/>
+
+
+                                        </div>
+
+                                        <div class="d-flex align-items-center mt-3 mb-0">
+                                          <label class="col-sm-3">Medio</label>
+                                            <input class="form-control" id="txt_medio_seguim" type="text" placeholder="Medio"  oninput="javascript:this.value=this.value.toUpperCase();"/>
+
+                                        </div>
+
+                                        <div class="d-flex align-items-center mt-3 mb-0">
+                                          <label class="col-sm-3">Observación</label>
+                                          <textarea class="form-control text-center" type="text" id="txtObservacion_seguim" aria-invalid="false" placeholder="Observación"></textarea>
+                                        </div>
+                                        <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                                            <a class="btn btn-warning"   data-bs-dismiss="modal" >Cancelar</a>
+                                            <a class="btn btn-primary"  data-bs-dismiss="modal" (click)="onClickGuardarSeguimiento()" >Guardar</a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                                </div>
+                            </div>
+
+
+</body>
+

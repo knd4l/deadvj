@@ -1,0 +1,32 @@
+table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+th,
+td {
+  overflow-wrap: anywhere;
+}
+
+thead th {
+  background-color: #f4efe6 !important;
+  color: var(--institucional-sec);
+  font-weight: 700;
+}
+
+.card-header.bg-institucional {
+  background-color: #6c1313 !important;
+  color: #fff;
+}
+
+.page-title {
+  font-size: 1.1rem;
+}
+
+.btn-institucional,
+.btn-institucional:hover,
+.btn-institucional:focus {
+  background-color: #6c1313;
+  border-color: #6c1313;
+  color: #fff;
+}

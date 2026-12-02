@@ -1,0 +1,112 @@
+th {
+  width: 34%;
+  background: #f5f5f5;
+}
+
+.datos-curso {
+  table-layout: fixed;
+}
+
+.datos-curso th {
+  width: auto;
+}
+
+.datos-curso .col-etiqueta {
+  width: 20%;
+}
+
+.datos-curso .col-valor {
+  width: 30%;
+}
+
+.datos-curso .fecha-elaboracion,
+.datos-curso .modalidad-curso {
+  white-space: nowrap;
+}
+
+.datos-curso .codigo-curso {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+main.container-fluid {
+  padding-top: 40px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.publication-web {
+  order: 1;
+}
+
+.publication-videos {
+  order: 2;
+}
+
+.publication-social {
+  order: 3;
+}
+
+.publication-medium {
+  order: 4;
+}
+
+.form-actions {
+  order: 5;
+  margin-top: 24px;
+}
+
+.publication-group.btn {
+  align-self: flex-end;
+}
+
+.publication-heading {
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.publication-heading h6 {
+  font-weight: 700;
+}
+
+.publication-frame {
+  padding: 20px;
+  border: 1px solid #6c1313;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+.card-header.bg-institucional {
+  background-color: #6c1313 !important;
+  color: #fff;
+}
+
+.form-select,
+.form-control {
+  min-height: 42px;
+}
+
+.btn-institucional,
+.btn-institucional:hover,
+.btn-institucional:focus {
+  background-color: #6c1313;
+  border-color: #6c1313;
+  color: #fff;
+}
+
+@media (max-width: 576px) {
+  th {
+    width: auto;
+  }
+
+  .datos-curso {
+    min-width: 560px;
+  }
+
+  .publication-frame {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,129 @@
+<div id="layoutSidenav" >
+  <div id="layoutSidenav_nav">
+      <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion" style="background-color: #f5f5f5E6;" >
+
+          <div class="sb-sidenav-menu">
+              <div class="nav">
+                <br>
+                  <div class="sb-sidenav-menu-heading">MENU PRINCIPAL</div>
+                  <a routerLink="/postularme" class="nav-link collapsed" *ngIf="this.rol_usuario==3" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePostularme" aria-expanded="true" aria-controls="collapseLayoutpostularme">
+                    <div routerLink="/postularme" class="sb-nav-link-icon"><i class="fa fa-street-view fa-lg"></i></div>
+                    POSTULARME
+                </a>
+
+                <a id="BannerPostular" *ngIf="this.rol_usuario==1 || this.rol_usuario==2" class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePostular" aria-expanded="true" aria-controls="collapseLayoutsPostular">
+                  <div class="sb-nav-link-icon" ><i class="fa fa-file-pdf fa-lg" ></i></div>
+                  POSTULACIÓN
+                  <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+              </a>
+              <div class="collapse" id="collapsePostular" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPostular">
+                  <nav class="sb-sidenav-menu-nested nav">
+                      <a class="nav-link" routerLink="/postular"> Postular</a>
+                      <a class="nav-link" routerLink="/postularme">Postularme</a>
+
+                  </nav>
+              </div>
+
+
+                <a routerLink="/calificar" class="nav-link collapsed" *ngIf="this.rol_usuario==1 || this.rol_usuario==2" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePostularme" aria-expanded="true" aria-controls="collapseLayoutpostularme">
+                  <div routerLink="/calificar" class="sb-nav-link-icon"><i class="icon fa fa-edit fa-lg"></i></div>
+                  CALIFICAR POSTULANTES
+              </a>
+              <a routerLink="/seguimiento" class="nav-link collapsed" *ngIf="this.rol_usuario==1 || this.rol_usuario==2" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePostularme" aria-expanded="true" aria-controls="collapseLayoutpostularme">
+                <div routerLink="/seguimiento" class="sb-nav-link-icon"><i class="icon fa fa-edit fa-lg"></i></div>
+                ENTREVISTA POSTULANTES
+            </a>
+            <a routerLink="/planificacion" class="nav-link collapsed" *ngIf="this.rol_usuario==1 || this.rol_usuario==2" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePostularme" aria-expanded="true" aria-controls="collapseLayoutpostularme">
+              <div routerLink="/planificacion" class="sb-nav-link-icon"><i class="icon fa fa-edit fa-lg"></i></div>
+              PLANIFICACIÓN POSTULANTES
+          </a>
+            <a *ngIf="this.rol_usuario==1 || this.rol_usuario==2" class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFormatos" aria-expanded="false" aria-controls="collapseFormatos">
+              <div class="sb-nav-link-icon"><i class="fa fa-file-alt fa-lg"></i></div>
+              FORMATOS
+              <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+            </a>
+            <div class="collapse" id="collapseFormatos" data-bs-parent="#sidenavAccordion">
+              <nav class="sb-sidenav-menu-nested nav">
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFormatoUno" aria-expanded="false" aria-controls="collapseFormatoUno">FORMATO UNO <i class="fas fa-angle-down ms-auto"></i></a>
+                <div class="collapse" id="collapseFormatoUno" data-bs-parent="#collapseFormatos"><nav class="sb-sidenav-menu-nested nav">
+                  <a class="nav-link" routerLink="/formatouno">Crear formato</a>
+                  <a class="nav-link" routerLink="/verformatouno">Ver formatos</a>
+                </nav></div>
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseContratos" aria-expanded="false" aria-controls="collapseContratos">CONTRATOS <i class="fas fa-angle-down ms-auto"></i></a>
+                <div class="collapse" id="collapseContratos" data-bs-parent="#collapseFormatos"><nav class="sb-sidenav-menu-nested nav">
+                  <a class="nav-link" routerLink="/crearcontrato">Crear contrato</a>
+                  <a class="nav-link" routerLink="/vercontrato">Ver contratos</a>
+                </nav></div>
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFormatoCinco" aria-expanded="false" aria-controls="collapseFormatoCinco">FORMATO CINCO <i class="fas fa-angle-down ms-auto"></i></a>
+                <div class="collapse" id="collapseFormatoCinco" data-bs-parent="#collapseFormatos"><nav class="sb-sidenav-menu-nested nav">
+                  <a class="nav-link" routerLink="/formatocinco">Crear formato</a>
+                  <a class="nav-link" routerLink="/verformatocinco">Ver formatos</a>
+                </nav></div>
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFormatoSeis" aria-expanded="false" aria-controls="collapseFormatoSeis">FORMATO SEIS <i class="fas fa-angle-down ms-auto"></i></a>
+                <div class="collapse" id="collapseFormatoSeis" data-bs-parent="#collapseFormatos"><nav class="sb-sidenav-menu-nested nav">
+                  <a class="nav-link" routerLink="/formatoseis">Crear formato</a>
+                  <a class="nav-link" routerLink="/verformatoseis">Ver formatos</a>
+                </nav></div>
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFormatoNueve" aria-expanded="false" aria-controls="collapseFormatoNueve">FORMATO NUEVE <i class="fas fa-angle-down ms-auto"></i></a>
+                <div class="collapse" id="collapseFormatoNueve" data-bs-parent="#collapseFormatos"><nav class="sb-sidenav-menu-nested nav">
+                  <a class="nav-link" routerLink="/formatonueve">Crear formato</a>
+                  <a class="nav-link" routerLink="/verformatonueve">Ver formatos</a>
+                </nav></div>
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFormatoDiez" aria-expanded="false" aria-controls="collapseFormatoDiez">FORMATO DIEZ <i class="fas fa-angle-down ms-auto"></i></a>
+                <div class="collapse" id="collapseFormatoDiez" data-bs-parent="#collapseFormatos"><nav class="sb-sidenav-menu-nested nav">
+                  <a class="nav-link" routerLink="/formatodiez">Crear formato</a>
+                </nav></div>
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFormatoTrece" aria-expanded="false" aria-controls="collapseFormatoTrece">FORMATO TRECE <i class="fas fa-angle-down ms-auto"></i></a>
+                <div class="collapse" id="collapseFormatoTrece" data-bs-parent="#collapseFormatos"><nav class="sb-sidenav-menu-nested nav">
+                  <a class="nav-link" routerLink="/formatotrece">Crear formato</a>
+                  <a class="nav-link" routerLink="/verformatotrece">Ver formatos</a>
+                </nav></div>
+                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFormatoTreintayDos" aria-expanded="false" aria-controls="collapseFormatoTreintayDos">FORMATO 32 <i class="fas fa-angle-down ms-auto"></i></a>
+                <div class="collapse" id="collapseFormatoTreintayDos" data-bs-parent="#collapseFormatos"><nav class="sb-sidenav-menu-nested nav">
+                  <a class="nav-link" routerLink="/formatotreintaydos">Crear formato</a>
+                  <a class="nav-link" routerLink="/verformatotreintaydos">Ver formatos</a>
+                </nav></div>
+              </nav>
+            </div>
+              <a routerLink="/buscarpostulante" class="nav-link collapsed" *ngIf="this.rol_usuario==1 || this.rol_usuario==2" href="#" data-bs-toggle="collapse" data-bs-target="#collapseBuscar" aria-expanded="true" aria-controls="collapseLayoutbuscar">
+                <div routerLink="/buscarpostulante" class="sb-nav-link-icon"><i class="fa fa-search fa-lg"></i></div>
+                BUSCAR POSTULANTES
+            </a>
+
+              <a id="BannerReporte" *ngIf="this.rol_usuario==1 || this.rol_usuario==2" class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseReport" aria-expanded="true" aria-controls="collapseLayoutsReport">
+                <div class="sb-nav-link-icon" ><i class="fa fa-file-pdf fa-lg" ></i></div>
+                REPORTES
+                <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+            </a>
+            <div class="collapse" id="collapseReport" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionreport">
+                <nav class="sb-sidenav-menu-nested nav">
+                    <a class="nav-link" routerLink="/reportegeneral"> Calificacion de Postulantes</a>
+                   <a class="nav-link" routerLink="/tematicaspostulantes">Postulantes por temática</a>
+
+                </nav>
+            </div>
+
+
+              <a routerLink="/agregarusuario" class="nav-link collapsed" *ngIf="this.rol_usuario==1" href="#" data-bs-toggle="collapse" data-bs-target="#collapseAgregar" aria-expanded="true" aria-controls="collapseLayoutagregar">
+                <div routerLink="/agregarusuario" class="sb-nav-link-icon"><i class="fa fa-user-plus fa-lg"></i></div>
+                AGREGAR USUARIO
+            </a>
+                  <a routerLink="/perfil" class="nav-link collapsed" *ngIf="this.rol_usuario==1 || this.rol_usuario==2 || this.rol_usuario==3" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePerfil" aria-expanded="true" aria-controls="collapseLayoutperfil">
+                    <div routerLink="/perfil" class="sb-nav-link-icon"><i class="fa fa-user-circle fa-lg"></i></div>
+                    MI PERFIL
+                </a>
+                <a (click)="logout()"  class="nav-link collapsed" *ngIf="this.rol_usuario==1 || this.rol_usuario==2 || this.rol_usuario==3" href="#" data-bs-toggle="collapse" data-bs-target="#collapseSalir" aria-expanded="true" aria-controls="collapseLayoutsalir">
+                      <div (click)="logout()"  class="sb-nav-link-icon"><i class="fa fa-times-circle fa-lg"></i></div>
+                      SALIR
+                  </a>
+
+              </div>
+
+          </div>
+          <div class="sb-sidenav-footer" style="background-color: #0d2c6c;color: white;">
+              <div class="small">Bienvenid@:<br>
+              {{ftra_nombresL}}</div></div>
+      </nav>
+  </div>
+
+</div>

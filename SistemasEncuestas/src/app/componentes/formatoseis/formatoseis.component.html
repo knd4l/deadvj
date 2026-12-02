@@ -1,0 +1,1897 @@
+<div class="sb-nav-fixed bg-light">
+
+  <div id="layoutSidenav">
+    <div id="layoutSidenav_content">
+
+      <main class="container-fluid px-4">
+
+        <!-- ========================================= -->
+        <!-- ENCABEZADO DEL FORMATO 6 -->
+        <!-- ========================================= -->
+
+        <div class="card shadow border-0 my-4">
+
+          <!-- ========================================= -->
+          <!-- PROYECTO -->
+          <!-- ========================================= -->
+
+          <div class="text-center mt-4">
+
+            <h5 class="mb-1">
+              <b>
+                PROYECTO
+                <br><br>
+                {{ cursoNombre }}
+              </b>
+            </h5>
+
+          </div>
+
+
+          <!-- ========================================= -->
+          <!-- CUERPO -->
+          <!-- ========================================= -->
+
+          <div class="card-body">
+
+            <form>
+
+
+              <!-- ===================================================== -->
+              <!-- MÓDULO 1 - DATOS INFORMATIVOS -->
+              <!-- ===================================================== -->
+
+              <div
+                class="section-card"
+                *ngIf="moduloActual === 1">
+
+                <h5 class="section-title">
+                  1. DATOS INFORMATIVOS
+                </h5>
+
+
+                <!-- ========================================= -->
+                <!-- SELECCIONAR FORMATO 1 -->
+                <!-- ========================================= -->
+
+                <div class="mb-4">
+
+                  <label class="form-label">
+                    <b>Seleccionar curso definido</b>
+                  </label>
+
+                  <select
+                    class="form-select"
+                    [(ngModel)]="formato1Seleccionado"
+                    name="formato1Seleccionado"
+                    (change)="seleccionarFormato1()">
+
+                    <option [ngValue]="null">
+                      -- Seleccionar curso --
+                    </option>
+
+                    <option
+                      *ngFor="let formato of formatos1Definidos"
+                      [ngValue]="formato">
+                      {{ formato.formato1_codigo_curso || 'Sin código' }} - {{ formato.formato1_curso_definido }}
+                    </option>
+
+                  </select>
+
+                </div>
+
+                <!-- ========================================= -->
+                <!-- DATOS DEL FORMATO 6 -->
+                <!-- ========================================= -->
+
+                <table class="table table-bordered table-custom">
+
+                  <tbody>
+
+                    <!-- FECHA DE ELABORACIÓN -->
+
+                    <tr>
+
+                      <td class="label">
+                        Fecha de elaboración
+                      </td>
+
+                      <td>
+
+                        <input
+                          type="date"
+                          class="form-control"
+                          [(ngModel)]="formato6.fechaElaboracion"
+                          name="fechaElaboracion">
+
+                      </td>
+
+                    </tr>
+
+
+                    <!-- REQUERIMIENTO -->
+
+                    <tr>
+
+                      <td class="label">
+                        Requerimiento
+                      </td>
+
+                      <td>
+
+                        <input
+                          type="text"
+                          class="form-control"
+                          [(ngModel)]="formato6.requerimiento"
+                          name="requerimiento"
+                          placeholder="Ingrese el requerimiento">
+
+                      </td>
+
+                    </tr>
+
+
+                    <!-- UNIDAD RESPONSABLE -->
+
+                    <tr>
+
+                      <td class="label">
+                        Unidad responsable
+                      </td>
+
+                      <td>
+
+                        <input
+                          type="text"
+                          class="form-control"
+                          [(ngModel)]="formato6.unidadResponsable"
+                          name="unidadResponsable"
+                          placeholder="Ingrese la unidad responsable">
+
+                      </td>
+
+                    </tr>
+
+
+                    <!-- INSTRUCTORES -->
+
+                    <tr>
+
+                      <td class="label">
+                        Instructores
+                      </td>
+
+                      <td>
+
+                        <input
+                          type="text"
+                          class="form-control"
+                          [(ngModel)]="formato6.instructores"
+                          name="instructores"
+                          placeholder="Ingrese los instructores">
+
+                         <small class="text-muted text-nowrap">
+                          Profesionales expertos en el tema
+                        </small>
+
+                      </td>
+
+                    </tr>
+
+
+                    <!-- BENEFICIARIOS -->
+
+                    <tr>
+
+                      <td class="label">
+                        Beneficiarios
+                      </td>
+
+                      <td>
+
+                        <input
+                          type="text"
+                          class="form-control"
+                          [(ngModel)]="formato6.beneficiarios"
+                          name="beneficiarios"
+                          placeholder="Ingrese los beneficiarios">
+
+                      </td>
+
+                    </tr>
+
+
+                    <!-- PARALELO -->
+
+                    <tr>
+
+                      <td class="label">
+                        Paralelo
+                      </td>
+
+                      <td>
+
+                        <input
+                          type="number"
+                          class="form-control"
+                          [(ngModel)]="formato6.paralelo"
+                          name="paralelo"
+                          min="1"
+                          placeholder="Numero de participantes">
+
+                          <small class="text-muted text-nowrap">
+                            Participantes que integrarán cada paralelo
+                          </small>
+
+                      </td>
+
+                    </tr>
+
+
+                    <!-- MODALIDAD -->
+
+                   
+                    <tr>
+                      <td class="label">
+                        Modalidad
+                      </td>
+
+                      <td>
+                        <input
+                          type="text"
+                          class="form-control"
+                          [(ngModel)]="formato6.modalidad"
+                          name="modalidad"
+                          placeholder="Ingrese la modalidad">
+                      </td>
+                        
+                      
+                    </tr>
+
+
+
+
+                    <!-- ÁREA -->
+
+                    <tr>
+
+                      <td class="label">
+                        Área
+                      </td>
+
+                      <td>
+
+                        <select
+                          
+                          class="form-control"
+                          [(ngModel)]="formato6.area"
+                          name="area"
+                          >
+
+                          <option value="" disabled>
+                            Seleccione un area
+                          </option>
+
+                          <option value="Docencia">
+                              Docencia
+                          </option>
+
+                          <option value="Tics">
+                            Tics
+                          </option>
+
+                          <option value="Investigacion">
+                            Investigacion
+                          </option>
+
+                          <option value="Salud">
+                            Salud
+                          </option>
+
+                          <option value="Gerencial"> 
+                            Gerencial 
+                          </option> 
+
+                          </select>
+
+                      </td>
+
+                    </tr>
+
+
+                    <!-- CARGA HORARIA -->
+
+                    <tr>
+
+                      <td class="label">
+                        Carga horaria
+                      </td>
+
+                     
+                        <td>
+                          <div class="d-flex align-items-center gap-2">
+
+                            <input
+                              type="number"
+                              class="form-control"
+                              [(ngModel)]="formato6.cargaHoraria"
+                              name="cargaHoraria"
+                              readonly
+                              style="max-width: 150px;"
+                            >
+
+                            <span class="text-nowrap">
+                              horas
+                            </span>
+
+                          </div>
+                        </td>
+
+
+
+                    </tr>
+
+
+                    <!-- PERIODOS -->
+
+<tr>
+
+  <td class="label">
+    Periodos
+  </td>
+
+  <td>
+
+    <!-- ========================================= -->
+    <!-- INSCRIPCIONES Y MATRÍCULA -->
+    <!-- ========================================= -->
+
+    <div class="fw-bold mb-3">
+
+      <div>
+        INSCRIPCIONES y MATRÍCULA:
+      </div>
+      <br>
+      <br>
+
+      <div class="d-flex align-items-left gap-2">
+
+        <span>Desde</span>
+
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="formato6.inscripcionMatriculaDesde"
+          name="inscripcionMatriculaDesde"
+          style="max-width: 180px;"
+
+        >
+
+        <span>Hasta</span>
+
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="formato6.inscripcionMatriculaHasta"
+          name="inscripcionMatriculaHasta"
+          style="max-width: 180px;"
+          
+        >
+      
+    
+
+      </div>
+
+      <br>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- EJECUCIÓN DEL CURSO -->
+    <!-- ========================================= -->
+
+    <div class="fw-bold mb-3">
+
+      <div>
+        EJECUCIÓN DEL CURSO:
+      </div>
+
+      <div class="d-flex align-items-left gap-2">
+
+        <span>Desde</span>
+
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="formato6.ejecucionDesde"
+          name="ejecucionDesde"
+          style="max-width: 180px;"
+        >
+
+        <span>Hasta</span>
+
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="formato6.ejecucionHasta"
+          name="ejecucionHasta"
+          style="max-width: 180px;"
+        >
+
+      </div>
+          
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- MÓDULOS -->
+    <!-- ========================================= -->
+
+    <div class="mt-4">
+
+  <div class="fw-bold mb-3">
+    MÓDULOS:
+  </div>
+
+
+  <!-- ========================================= -->
+  <!-- LISTA DE MÓDULOS -->
+  <!-- ========================================= -->
+
+  <div
+    *ngFor="let modulo of modulos; let i = index"
+    class="border rounded p-3 mb-4"
+  >
+
+
+    <!-- ========================================= -->
+    <!-- NOMBRE DEL MÓDULO -->
+    <!-- ========================================= -->
+
+    <div class="mb-3">
+
+      <label class="form-label fw-bold">
+        Módulo {{ i + 1 }}:
+      </label>
+
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="modulo.nombre"
+        [name]="'moduloNombre' + i"
+        placeholder="Ingrese el nombre del módulo"
+      >
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- FECHAS DEL MÓDULO -->
+    <!-- ========================================= -->
+
+    <div class="mb-3">
+
+      <label class="form-label fw-bold">
+        Periodo del módulo:
+      </label>
+
+      <div class="d-flex align-items-center gap-2">
+
+        <span>Del</span>
+
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="modulo.desde"
+          [name]="'moduloDesde' + i"
+          style="max-width: 180px;"
+        >
+
+        <span>al</span>
+
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="modulo.hasta"
+          [name]="'moduloHasta' + i"
+          style="max-width: 180px;"
+        >
+
+
+        <!-- ELIMINAR MÓDULO -->
+
+        <button
+          type="button"
+          class="btn"
+          style="background-color: #6c1313; color:white"
+          *ngIf="modulos.length > 1"
+          (click)="eliminarModulo(i)"
+        >
+          Eliminar módulo
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- HORARIOS DEL MÓDULO -->
+    <!-- ========================================= -->
+
+    <div
+      *ngFor="let horario of modulo.horario; let j = index"
+      class="border rounded p-3 mt-3"
+    >
+
+      <div class="fw-bold mb-3">
+        HORARIO {{ j + 1 }}
+      </div>
+
+
+      <!-- ========================================= -->
+      <!-- TIPO DE ACTIVIDAD -->
+      <!-- ========================================= -->
+
+      <div class="mb-3">
+
+        <label class="form-label fw-bold">
+          Tipo de actividad:
+        </label>
+
+        <select
+          class="form-control"
+          [(ngModel)]="horario.tipo"
+          [name]="'tipoHorarioModulo' + i + '_' + j"
+        >
+
+          <option value="Clases en vivo (sincrónico)">
+            Clases en vivo (sincrónico)
+          </option>
+
+          <option value="Trabajo autónomo (asincrónico)">
+            Trabajo autónomo (asincrónico)
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- ========================================= -->
+      <!-- DÍAS -->
+      <!-- ========================================= -->
+
+      <div class="mb-3">
+
+        <label class="form-label fw-bold">
+          Seleccione los días:
+        </label>
+
+        <div class="row">
+
+          <div
+            class="col-md-3 mb-2"
+            *ngFor="let dia of diasSemana"
+          >
+
+            <div class="form-check">
+
+              <input
+                type="checkbox"
+                class="form-check-input"
+                [id]="'diaModulo' + i + '_' + j + '_' + dia"
+                [checked]="horario.dias.includes(dia)"
+                [disabled]="diaBloqueado(dia, horario.tipo, modulo)"
+                (change)="cambiarDia(horario, dia, $event)"
+              >
+
+              <label
+                class="form-check-label"
+                [for]="'diaModulo' + i + '_' + j + '_' + dia"
+              >
+                {{ dia }}
+              </label>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ========================================= -->
+      <!-- HORAS -->
+      <!-- ========================================= -->
+
+      <div class="mb-2">
+
+        <label class="form-label fw-bold">
+          Horario:
+        </label>
+
+        <div class="d-flex align-items-center gap-2">
+
+          <span>Desde</span>
+
+          <input
+            type="time"
+            class="form-control"
+            [(ngModel)]="horario.horaDesde"
+            [name]="'horaDesdeModulo' + i + '_' + j"
+            style="max-width: 150px;"
+          >
+
+          <span>Hasta</span>
+
+          <input
+            type="time"
+            class="form-control"
+            [(ngModel)]="horario.horaHasta"
+            [name]="'horaHastaModulo' + i + '_' + j"
+            style="max-width: 150px;"
+          >
+
+
+          <!-- AGREGAR HORARIO -->
+
+          <button
+            type="button"
+            class="btn"
+            style="background-color: #6c1313; color:white"
+            (click)="guardarModulo(modulo, horario)"
+          
+          >
+            Guardar horario
+          </button>
+
+
+          <!-- ELIMINAR HORARIO -->
+
+          <button
+            type="button"
+            class="btn"
+            style="background-color: #6c1313; color:white"
+            *ngIf="modulo.horario.length > 1"
+            (click)="eliminarHorarioModulo(modulo, j)"
+          >
+            Eliminar horario
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="btn mt-2"
+      style="background-color: #6c1313; color:white"
+      (click)="agregarHorarioModulo(modulo)"
+    >
+      + Agregar otro horario
+    </button>
+
+
+    <!-- ========================================= -->
+    <!-- GUARDAR MÓDULO -->
+    <!-- ========================================= -->
+
+  
+  </div>
+
+
+
+ 
+
+
+  <!-- ========================================= -->
+  <!-- RESUMEN DE MÓDULOS GUARDADOS -->
+  <!-- ========================================= -->
+
+  <div
+    class="mt-4"
+    *ngIf="modulosGuardados.length > 0"
+  >
+
+    <div class="fw-bold mb-3">
+      RESUMEN DE HORARIOS:
+    </div>
+
+
+    <div class="table-responsive">
+
+      <table class="table table-bordered">
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Horario
+            </th>
+
+            <th>
+              Fechas
+            </th>
+
+            <th>
+              Total de horas
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <!-- ================================= -->
+          <!-- UN REGISTRO POR MÓDULO GUARDADO -->
+          <!-- ================================= -->
+
+          <tr
+            *ngFor="
+              let modulo of modulosGuardados;
+              let i = index
+            "
+          >
+
+
+            <!-- ================================= -->
+            <!-- COLUMNA HORARIO -->
+            <!-- ================================= -->
+
+            <td>
+
+              <!-- NOMBRE DEL MÓDULO SOLO UNA VEZ -->
+
+              <div class="fw-bold mb-3">
+
+                Módulo {{ i + 1 }}:
+                {{ modulo.nombre || 'Sin nombre' }}
+
+              </div>
+
+
+              <!-- HORARIOS DEL MÓDULO -->
+
+              <div
+                *ngFor="
+                  let horario of modulo.horario;
+                  let j = index
+                "
+                class="mb-3"
+              >
+
+              <!--TIPO DE ACTIVIDAD-->
+
+                <div>
+
+                  
+                    {{ horario.tipo }}
+                  
+
+                </div>
+
+                <!--DIAS Y HORARIOS AGRUPADOS-->
+
+
+                <div class="mt-1">
+
+                
+                  {{ obtenerDiasHorario(horario) }}
+
+                </div>
+
+
+                <div class="mt-1">
+
+                 
+
+                  {{ horario.horaDesde || '--:--' }}
+
+                  -
+
+                  {{ horario.horaHasta || '--:--' }}
+
+                </div>
+
+              </div>
+
+            </td>
+
+
+            <!-- ================================= -->
+            <!-- COLUMNA FECHAS -->
+            <!-- ================================= -->
+
+            <td>
+
+              <div
+                *ngFor="
+                  let horario of modulo.horario;
+                  let j = index
+                "
+                class="mb-3"
+              >
+
+               <div>
+                <div *ngFor="let fecha of obtenerFechasHorario(modulo, horario)">
+                  {{ fecha }}
+                </div>
+
+
+               
+              </div>
+
+              </div>
+
+            </td>
+
+
+            <!-- ================================= -->
+            <!-- TOTAL DE HORAS -->
+            <!-- ================================= -->
+
+            <td
+              class="text-center align-middle"
+            >
+
+              <div
+                *ngFor="let horario of modulo.horario"
+                class="mb-2"
+              >
+                {{ horario.tipo }}:
+                {{ obtenerHorasProgramadasHorario(modulo, horario) | number:'1.0-2' }}
+                horas
+              </div>
+
+              <strong>
+                Total del módulo:
+                {{
+                  obtenerTotalHorasModulo(modulo)
+                    | number:'1.0-2'
+                }}
+
+                horas
+
+              </strong>
+
+            </td>
+
+          </tr>
+
+           
+
+        </tbody>
+
+      </table>
+       <button
+              type="button"
+              class="btn"
+              style="background-color: #6c1313; color:white"
+              (click)="agregarModulo()"
+            >
+              + Agregar módulo
+            </button>
+
+    </div>
+
+  </div>
+
+
+</div>
+
+  </td>
+
+</tr>
+
+
+
+
+
+
+                    <!-- LUGAR -->
+
+                    <tr>
+
+                      <td class="label">
+                        Lugar
+                      </td>
+
+                      <td>
+
+                        <input
+                          type="text"
+                          class="form-control"
+                          [(ngModel)]="formato6.lugar"
+                          name="lugar"
+                          placeholder="Ingrese el lugar">
+
+                      </td>
+
+                    </tr>
+
+
+                    <!-- PRERREQUISITOS -->
+
+                    <tr>
+
+                      <td class="label">
+                        Prerrequisitos
+                      </td>
+
+                      <td>
+
+                        <textarea
+                          class="form-control"
+                          rows="3"
+                          [(ngModel)]="formato6.prerrequisitos"
+                          name="prerrequisitos"
+                          placeholder="Ingrese los prerrequisitos">
+                        </textarea>
+
+                      </td>
+
+                    </tr>
+
+
+                    <!-- TIPO DE CERTIFICADO -->
+
+                    <tr>
+
+                      <td class="label">
+                        Tipo de certificado
+                      </td>
+
+                      <td>
+
+                        <input
+                          type="text"
+                          class="form-control"
+                          [(ngModel)]="formato6.tipoCertificado"
+                          name="tipoCertificado"
+                          placeholder="Ingrese el tipo de certificado">
+
+                      </td>
+
+                    </tr>
+
+
+                    <!-- INVERSIÓN -->
+
+                    <tr>
+
+                      <td class="label">
+                        Inversión
+                      </td>
+
+                      
+                        <td>
+                          <div class="d-flex align-items-center gap-2">
+
+                            <input
+                              type="number"
+                              class="form-control"
+                              [(ngModel)]="formato6.inversion"
+                              name="inversion"
+                              step="0.01"
+                              style="max-width: 180px;"
+                            >
+
+                            <span
+                              class="text-nowrap"
+                              *ngIf="formato6.inversion !== '' && formato6.inversion !== null"
+                            >
+                              USD
+                            </span>
+
+                          </div>
+                        </td>
+
+
+
+                    </tr>
+
+                  </tbody>
+
+                </table>
+
+              </div>
+
+
+              <!-- ===================================================== -->
+              <!-- BOTÓN SIGUIENTE - MÓDULO 1 -->
+              <!-- ===================================================== -->
+
+              <div
+                *ngIf="moduloActual === 1"
+                class="text-end mt-4">
+
+                <button
+                  type="button"
+                  class="btn btn-institucional px-5"
+                  (click)="siguienteModulo()">
+
+                  Siguiente →
+
+                </button>
+
+              </div>
+
+
+              <!-- ===================================================== -->
+              <!-- MÓDULO 2 -->
+              <!-- INTRODUCCIÓN Y JUSTIFICACIÓN -->
+              <!-- ===================================================== -->
+
+              <div
+                class="section-card"
+                *ngIf="moduloActual === 2">
+
+                <h5 class="section-title">
+                  2. INTRODUCCIÓN
+                </h5>
+
+                <div class="mb-4">
+
+                  <textarea
+                    class="form-control texto-largo"
+                    rows="10"
+                    [(ngModel)]="formato6.introduccion"
+                    name="introduccion"
+                    style="text-align: justify;">
+                  </textarea>
+
+                </div>
+
+
+                <h5 class="section-title">
+                  3. JUSTIFICACIÓN
+                </h5>
+
+                <div class="mb-4">
+
+                  <textarea
+                    class="form-control texto-largo"
+                    rows="10"
+                    [(ngModel)]="formato6.justificacion"
+                    name="justificacion"
+                    style="text-align: justify;">
+                  </textarea>
+
+                </div>
+
+              </div>
+
+
+              <!-- ===================================================== -->
+              <!-- BOTONES MÓDULO 2 -->
+              <!-- ===================================================== -->
+
+              <div
+                *ngIf="moduloActual === 2"
+                class="d-flex justify-content-between mt-4">
+
+                <button
+                  type="button"
+                  class="btn btn-institucional px-5"
+                  (click)="moduloAnterior()">
+
+                  ← Anterior
+
+                </button>
+
+
+                <button
+                  type="button"
+                  class="btn btn-institucional px-5"
+                  (click)="siguienteModulo()">
+
+                  Siguiente →
+
+                </button>
+
+              </div>
+
+
+              <!-- ===================================================== -->
+              <!-- MÓDULO 3 -->
+              <!-- OBJETIVOS, METODOLOGÍA Y PLANIFICACIÓN -->
+              <!-- ===================================================== -->
+
+              <div
+                class="section-card"
+                *ngIf="moduloActual === 3">
+
+                <h5 class="section-title">
+                  4. OBJETIVOS
+                </h5>
+
+                
+                 
+                    <div class="mb-4">
+
+                      <!-- OBJETIVO GENERAL -->
+                      <div class="mb-4">
+
+                        <label class="form-label fw-bold">
+                          Objetivo general:
+                        </label>
+
+                        <input
+                          type="text"
+                          class="form-control"
+                          [(ngModel)]="formato6.objetivos.general"
+                          name="objetivoGeneral"
+                          placeholder="Ingrese el objetivo general...">
+
+                      </div>
+
+
+                      <!-- OBJETIVOS ESPECÍFICOS -->
+                      <div>
+
+                        <label class="form-label fw-bold">
+                          Objetivos específicos:
+                        </label>
+
+                        <div
+                          *ngFor="let objetivo of formato6.objetivos.especificos; let i = index; trackBy: trackByIndex"
+                          class="mb-2"
+                        >
+
+                          <div class="d-flex align-items-center gap-2">
+
+                            <span class="fw-bold">
+                              {{ i + 1 }}.
+                            </span>
+
+                            <input
+                              type="text"
+                              class="form-control"
+                              [(ngModel)]="formato6.objetivos.especificos[i]"
+                              [name]="'objetivoEspecifico' + i"
+                              placeholder="Ingrese el objetivo específico...">
+
+                            <button
+                              type="button"
+                              class="btn"
+                              style="background-color: #6c1313; color:white"
+                              *ngIf="formato6.objetivos.especificos.length > 1"
+                              (click)="eliminarObjetivoEspecifico(i)">
+                              Eliminar
+                            </button>
+
+                          </div>
+
+                        </div>
+
+                        <button
+                          type="button"
+                          class="btn"
+                          style="background-color: #6c1313; color:white"
+                          (click)="agregarObjetivoEspecifico()">
+                          + Agregar objetivo específico
+                        </button>
+
+                      </div>
+
+                    </div>
+
+
+
+                <h5 class="section-title">
+                  5. METODOLOGÍA DEL CURSO
+                </h5>
+
+               
+              
+                  <div class="mb-4">
+
+                    <!-- NOMBRE DEL CURSO -->
+                    <div class="mb-3">
+                      <label class="form-label fw-bold">
+                        El Curso: {{ cursoNombre }}
+                      </label>
+                    </div>
+
+                    <!-- METODOLOGÍA -->
+                    <div>
+                      <label class="form-label fw-bold">
+                        Metodología del curso:
+                      </label>
+
+                      <input
+                        type="text"
+                        class="form-control"
+                        [(ngModel)]="formato6.metodologiaCurso"
+                        name="metodologiaCurso"
+                        placeholder="Ingrese la metodología del curso...">
+                    </div>
+
+                  </div>
+
+
+                <h5 class="section-title">
+                  6. PLANIFICACIÓN DE CONTENIDOS
+                </h5>
+
+                <div class="mb-4">
+
+                  <div
+                    *ngFor="let modulo of modulos; let i = index"
+                    class="mb-4">
+
+                    <!-- TÍTULO DEL MÓDULO -->
+                    <label class="form-label fw-bold">
+                      Módulo {{ i + 1 }}: {{ modulo.nombre }}
+                    </label>
+
+                    <ng-template #listaPlanificacion let-contenidos let-ruta="ruta" let-nivel="nivel">
+                      <div
+                        *ngFor="let contenido of contenidos; let j = index; trackBy: trackByIndex"
+                        class="mb-3"
+                        [style.margin-left.rem]="nivel * 1.25">
+                        <label class="form-label">
+                          {{ etiquetaContenido(nivel) }} {{ j + 1 }}
+                        </label>
+                        <div class="d-flex gap-2">
+                          <input
+                            type="text"
+                            class="form-control"
+                            [name]="'contenidoModulo' + i + '_' + ruta + '_' + j"
+                            [(ngModel)]="contenido.texto">
+                          <button
+                            type="button"
+                            class="btn"
+                            style="background-color: #6c1313; color: white;"
+                            (click)="eliminarContenido(contenidos, j)">
+                            Eliminar
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          class="btn btn-sm mt-2"
+                          style="background-color: #6c1313; color: white;"
+                          (click)="agregarSubcontenido(contenido)">
+                          + Agregar {{ nivel === 0 ? 'sección' : 'subsección' }}
+                        </button>
+                        <ng-container *ngIf="contenido.hijos.length">
+                          <ng-container
+                            *ngTemplateOutlet="listaPlanificacion; context: {
+                              $implicit: contenido.hijos,
+                              ruta: ruta + '_' + j,
+                              nivel: nivel + 1
+                            }">
+                          </ng-container>
+                        </ng-container>
+                      </div>
+                    </ng-template>
+
+                    <ng-container
+                      *ngTemplateOutlet="listaPlanificacion; context: {
+                        $implicit: modulo.contenidos,
+                        ruta: '',
+                        nivel: 0
+                      }">
+                    </ng-container>
+
+                    <button
+                      type="button"
+                      class="btn mt-2"
+                      style="background-color: #6c1313; color:white"
+                      (click)="agregarContenido(i)">
+                      + Agregar contenido principal
+                    </button>
+
+
+
+                  </div>
+                    
+
+                </div>
+
+
+
+              </div>
+
+
+              <!-- ===================================================== -->
+              <!-- BOTONES MÓDULO 3 -->
+              <!-- ===================================================== -->
+
+              <div
+                *ngIf="moduloActual === 3"
+                class="d-flex justify-content-between mt-4">
+
+                <button
+                  type="button"
+                  class="btn btn-institucional px-5"
+                  (click)="moduloAnterior()">
+
+                  ← Anterior
+
+                </button>
+
+
+                <button
+                  type="button"
+                  class="btn btn-institucional px-5"
+                  (click)="siguienteModulo()">
+
+                  Siguiente →
+
+                </button>
+
+              </div>
+
+
+              <!-- ===================================================== -->
+              <!-- MÓDULO 4 -->
+              <!-- EVALUACIÓN, ACREDITACIÓN Y CRONOGRAMA -->
+              <!-- ===================================================== -->
+
+              <div
+                class="section-card"
+                *ngIf="moduloActual === 4">
+
+                <h5 class="section-title">
+                  7. EVALUACIÓN
+                </h5>
+
+                <div class="mb-4">
+
+                  <textarea
+                    class="form-control "
+                    [(ngModel)]="formato6.evaluacion"
+                    name="evaluacion">
+                    </textarea>
+                  
+
+                </div>
+
+
+                <h5 class="section-title">
+                  8. ACREDITACIÓN Y CALIFICACIÓN
+                </h5>
+
+                <div class="mb-4">
+
+                  <textarea
+                    class="form-control"
+                    rows="7"
+                    [(ngModel)]="formato6.acreditacionCalificacion"
+                    name="acreditacionCalificacion">
+                  </textarea>
+
+                </div>
+
+              </div>
+
+
+              <!-- ===================================================== -->
+              <!-- BOTONES MÓDULO 4 -->
+              <!-- ===================================================== -->
+
+              <div
+                *ngIf="moduloActual === 4"
+                class="d-flex justify-content-between mt-4">
+
+                <button
+                  type="button"
+                  class="btn btn-institucional px-5"
+                  (click)="moduloAnterior()">
+
+                  ← Anterior
+
+                </button>
+
+
+                <button
+                  type="button"
+                  class="btn btn-institucional px-5"
+                  (click)="siguienteModulo()">
+
+                  Siguiente →
+
+                </button>
+
+              </div>
+              
+               
+<!-- =====================================================
+     9. PRESUPUESTO
+     ===================================================== -->
+
+<div
+  *ngIf="moduloActual === 5"
+  class="section-card">
+
+  <h4 class="section-title">
+    9. Presupuesto
+  </h4>
+
+
+
+  <!-- TABLA -->
+
+  <div class="table-responsive">
+
+    <table class="table table-bordered align-middle">
+
+      <thead class="table-light">
+
+        <tr>
+
+          <th class="text-center">
+            Partida
+          </th>
+
+          <th>
+            Descripción
+          </th>
+
+          <th class="text-center">
+            Valor
+          </th>
+
+          <th class="text-center">
+            Total
+          </th>
+
+          <th class="text-center">
+            Acción
+          </th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        <tr
+          *ngFor="let fila of presupuesto; let i = index">
+
+
+          <!-- =========================================
+               PARTIDA
+               ========================================= -->
+
+          <td>
+
+            <!-- PRIMERA FILA -->
+
+            <input
+              *ngIf="i === 0"
+              type="number"
+              class="form-control text-center"
+              name="partida{{i}}"
+              [(ngModel)]="fila.partida"
+              min="1">
+
+
+            <!-- FILAS NUEVAS -->
+
+            <input
+              *ngIf="i > 0"
+              type="text"
+              class="form-control"
+              name="partida{{i}}"
+              [(ngModel)]="fila.partida">
+
+          </td>
+
+
+          <!-- =========================================
+               DESCRIPCIÓN
+               ========================================= -->
+
+          <td>
+
+            <!-- PRIMERA FILA -->
+
+            <div
+              *ngIf="i === 0"
+              class="d-flex align-items-center gap-2">
+
+              <span class="fw-bold">
+                {{ formato6.cargaHoraria }} horas
+              </span>
+
+            </div>
+
+
+            <!-- FILAS NUEVAS -->
+
+            <input
+              *ngIf="i > 0"
+              type="text"
+              class="form-control"
+              name="descripcion{{i}}"
+              [(ngModel)]="fila.descripcion">
+
+          </td>
+
+
+          <!-- =========================================
+               VALOR
+               ========================================= -->
+
+          <td>
+
+            <input
+              type="text"
+              class="form-control"
+              name="valor{{i}}"
+              [(ngModel)]="fila.valor"
+              (ngModelChange)="calcularTotalPresupuesto(i)">
+
+          </td>
+
+
+          <!-- =========================================
+               TOTAL
+               ========================================= -->
+
+          <td>
+
+            <input
+              type="number"
+              class="form-control text-end"
+              [name]="'total' + i"
+              [(ngModel)]="fila.total"
+              min="0"
+              step="0.01"
+              (ngModelChange)="calcularTotalGeneral()">
+
+          </td>
+
+
+          <!-- =========================================
+               ACCIÓN
+               ========================================= -->
+
+          <td class="text-center">
+
+            <button
+              *ngIf="i > 0"
+              class="btn"
+              style="background-color: #6c1313; color:white"
+              (click)="eliminarFilaPresupuesto(i)">
+
+              Eliminar
+
+            </button>
+
+          </td>
+
+        </tr>
+
+
+      </tbody>
+
+      <tfoot>
+        <tr class="table-secondary fw-bold">
+          <td colspan="3" class="text-end">TOTAL EGRESOS</td>
+          <td class="text-end">{{ calcularTotalGeneral() | number:'1.2-2' }}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+
+    </table>
+
+  </div>
+
+
+  <!-- ===============================================
+       AGREGAR FILA
+       =============================================== -->
+
+  <div class="mt-3">
+
+    <button
+      type="button"
+      class="btn"
+      style="background-color: #6c1313; color:white"
+      (click)="agregarFilaPresupuesto()">
+
+      + Agregar partida
+
+    </button>
+
+  </div>
+
+</div>
+
+
+
+
+
+              <!-- ===================================================== -->
+              <!-- BOTONES MÓDULO 5 -->
+              <!-- ===================================================== -->
+
+              <div
+                *ngIf="moduloActual === 5"
+                class="d-flex justify-content-between mt-4">
+
+                <button
+                  type="button"
+                  class="btn btn-institucional px-5"
+                  (click)="moduloAnterior()">
+
+                  ← Anterior
+
+                </button>
+
+
+                <button
+                  type="button"
+                  class="btn btn-institucional px-5"
+                  (click)="guardarFormato6()">
+
+                  {{ formato6Existe ? 'Actualizar' : 'Guardar' }}
+
+                </button>
+
+              </div>
+
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- ESTILOS -->
+<!-- ===================================================== -->
+
+<style>
+
+:root {
+
+  --institucional: #916500;
+  --institucional-sec: #6c1313;
+  --fondo: #f7f6f2;
+  --texto: #333;
+
+}
+
+
+/* ========================================= */
+/* ENCABEZADO */
+/* ========================================= */
+
+.bg-institucional {
+
+  background-color: var(--institucional) !important;
+  color: #fff;
+
+}
+
+
+/* ========================================= */
+/* BOTÓN INSTITUCIONAL */
+/* ========================================= */
+
+.btn-institucional {
+
+  background-color: #6c1313;
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 600;
+  border-color: #6c1313;
+
+}
+
+
+.btn-institucional:hover {
+
+  background-color: #6c1313;
+  border-color: #6c1313;
+  color: #fff;
+
+}
+
+
+/* ========================================= */
+/* TARJETA DE SECCIÓN */
+/* ========================================= */
+
+.section-card {
+
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 8px;
+  border-top: 4px solid var(--institucional);
+  box-shadow: 0 4px 10px rgba(0,0,0,.06);
+
+}
+
+
+/* ========================================= */
+/* TÍTULO DE SECCIÓN */
+/* ========================================= */
+
+.section-title {
+
+  color: var(--institucional-sec);
+  font-weight: 700;
+  margin-bottom: 15px;
+  border-left: 6px solid var(--institucional);
+  padding-left: 12px;
+
+}
+
+
+/* ========================================= */
+/* TABLA */
+/* ========================================= */
+
+.table-custom {
+
+  border-color: #ddd;
+
+}
+
+
+.table-custom td {
+
+  vertical-align: middle;
+
+}
+
+
+/* ========================================= */
+/* ETIQUETAS */
+/* ========================================= */
+
+.table-custom .label {
+
+  width: 35%;
+  background: #faf7f2;
+  font-weight: 600;
+  color: var(--institucional-sec);
+
+}
+
+
+/* ========================================= */
+/* INPUTS */
+/* ========================================= */
+
+.form-control:focus {
+
+  border-color: var(--institucional);
+
+  box-shadow:
+    0 0 0 0.15rem
+    rgba(145, 101, 0, 0.25);
+
+}
+
+
+/* ========================================= */
+/* TEXTAREA */
+/* ========================================= */
+
+.texto-largo {
+
+  min-height: 220px;
+  resize: vertical;
+  line-height: 1.6;
+  padding: 15px;
+
+}
+
+
+/* ========================================= */
+/* TABLA CRONOGRAMA */
+/* ========================================= */
+
+.cronograma-table {
+
+  border-color: #ddd;
+  width: 100%;
+
+}
+
+
+.cronograma-table th {
+
+  background-color: #faf7f2;
+  color: var(--institucional-sec);
+  font-weight: 700;
+  text-align: center;
+  vertical-align: middle;
+
+}
+
+
+.cronograma-table td {
+
+  vertical-align: top;
+  padding: 10px;
+
+}
+
+
+.cronograma-table th:nth-child(1) {
+
+  width: 40%;
+
+}
+
+
+.cronograma-table th:nth-child(2) {
+
+  width: 40%;
+
+}
+
+
+.cronograma-table th:nth-child(3) {
+
+  width: 20%;
+
+}
+
+
+/* ========================================= */
+/* TEXTAREAS DEL CRONOGRAMA */
+/* ========================================= */
+
+.cronograma-textarea {
+
+  width: 100%;
+  min-height: 180px;
+  resize: vertical;
+  line-height: 1.5;
+  padding: 12px;
+
+}
+
+
+
+/* ========================================= */
+/* BOTÓN AGREGAR FILA */
+/* ========================================= */
+
+.btn-outline-institucional {
+
+  color: var(--institucional);
+  border: 1px solid var(--institucional);
+  background-color: transparent;
+  border-radius: 6px;
+  font-weight: 600;
+
+}
+
+
+.btn-outline-institucional:hover {
+
+  background-color: var(--institucional);
+  color: #fff;
+
+}
+
+</style>

@@ -1,0 +1,149 @@
+<main class="container-fluid px-4">
+  <div class="card shadow border-0 my-4">
+    <div class="card-header bg-institucional text-center">
+      <h4 class="mb-0"><b>FORMATO 9</b></h4>
+    </div>
+
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label fw-bold" for="codigoReporteFormato9">Código del reporte</label>
+        <input
+          id="codigoReporteFormato9"
+          name="codigoReporteFormato9"
+          class="form-control"
+          type="text"
+          [(ngModel)]="codigoReporte"
+          (ngModelChange)="guardarCodigoReporte()"
+          aria-describedby="codigoReporteFormato9Ayuda">
+        <small id="codigoReporteFormato9Ayuda" class="form-text text-muted">
+          El número final aumentará automáticamente al generar cada reporte.
+        </small>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold" for="cursoFormato9">Curso definido</label>
+        <select
+          class="form-select"
+          id="cursoFormato9"
+          name="cursoFormato9"
+          [(ngModel)]="formato6SeleccionadoCodigo"
+          (ngModelChange)="seleccionarCurso()"
+          [disabled]="cargandoCursos || cursosFormato6.length === 0">
+          <option [ngValue]="null">
+            {{ cargandoCursos ? 'Cargando cursos...' : 'Seleccionar curso' }}
+          </option>
+          <option *ngFor="let curso of cursosFormato6" [ngValue]="curso.formato6_codigo">
+            {{ curso.formato1_codigo_curso || 'Sin código' }} - {{ curso.formato1_curso_definido || 'Curso sin nombre' }}
+          </option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold" for="moduloFormato9">Módulo</label>
+        <select
+          class="form-select"
+          id="moduloFormato9"
+          name="moduloFormato9"
+          [(ngModel)]="formato6ModuloId"
+          (ngModelChange)="seleccionarModulo()"
+          [disabled]="!cursoSeleccionado">
+          <option [ngValue]="null">Seleccionar módulo</option>
+          <option *ngFor="let modulo of modulosDisponibles" [ngValue]="modulo.id">
+            {{ modulo.nombre }}
+          </option>
+        </select>
+      </div>
+
+      <section class="contract-clauses mt-4" aria-labelledby="contratoFormato9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 id="contratoFormato9" class="fw-bold mb-0">Contrato</h5>
+          <button class="btn btn-institucional" type="button" (click)="agregarTextoContrato()">
+            + Agregar texto
+          </button>
+        </div>
+
+        <div *ngFor="let texto of textosContrato; let i = index; trackBy: trackByTextoContrato" class="contract-entry mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <label class="form-label fw-bold mb-0" [for]="'textoContratoFormato9' + texto.id">
+              Texto {{ i + 1 }}
+            </label>
+            <button
+              class="btn btn-outline-danger btn-sm"
+              type="button"
+              (click)="eliminarTextoContrato(texto.id)"
+              [attr.aria-label]="'Eliminar texto ' + (i + 1)">
+              Eliminar
+            </button>
+          </div>
+          <textarea
+            class="form-control"
+            [id]="'textoContratoFormato9' + texto.id"
+            [name]="'textoContratoFormato9' + texto.id"
+            [(ngModel)]="texto.texto"
+            rows="12"
+            [attr.aria-label]="'Texto de contrato ' + (i + 1)">
+          </textarea>
+
+          <!-- Tabla NOVENA: se muestra solo después del texto 10 -->
+          <div *ngIf="texto.id === 10" class="mt-3">
+            <div *ngIf="cargandoNovena" class="text-muted small py-2">
+              <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+              Cargando datos del cronograma...
+            </div>
+            <div *ngIf="!cargandoNovena && !datosNovena && formato6ModuloId" class="text-muted small py-2">
+              No se encontraron datos del cronograma para este módulo.
+            </div>
+            <div *ngIf="datosNovena && !cargandoNovena" class="table-responsive">
+              <table class="table table-bordered table-sm align-middle mb-0 schedule-report-table">
+                <colgroup>
+                  <col class="event-column">
+                  <col class="city-column">
+                  <col class="facilities-column">
+                  <col class="contract-period-column">
+                  <col class="contract-days-column">
+                  <col class="work-days-column">
+                  <col class="work-schedule-column">
+                </colgroup>
+                <thead>
+                  <tr class="text-white text-center" style="background-color: #00345e;">
+                    <th>Evento</th>
+                    <th>Ciudad</th>
+                    <th>Instalaciones</th>
+                    <th>Período de Contratación</th>
+                    <th>Días de Contratación</th>
+                    <th>Días de Trabajo / Horas Efectivamente Laboradas</th>
+                    <th>Horario de Trabajo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="fw-semibold">{{ datosNovena.nombreCurso }}</div>
+                      <div class="text-muted" style="font-size:0.8rem;">{{ datosNovena.nombreModulo }}</div>
+                    </td>
+                    <td class="text-center">Ambato</td>
+                    <td class="text-center">Plataforma Educativa UTA</td>
+                    <td class="text-center">{{ datosNovena.diasContratacion }}</td>
+                    <td class="text-center">{{ datosNovena.diasEjecucion }}</td>
+                    <td class="text-center">{{ datosNovena.diasTrabajo }}</td>
+                    <td style="white-space: pre-line;">{{ datosNovena.horarioTrabajo }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="d-flex justify-content-end mt-4">
+        <button
+          class="btn btn-institucional"
+          type="button"
+          (click)="guardarFormato9()"
+          [disabled]="guardando">
+          {{ guardando ? (yaExiste ? 'Actualizando...' : 'Guardando...') : (yaExiste ? 'Actualizar formulario' : 'Guardar formulario') }}
+        </button>
+      </div>
+    </div>
+  </div>
+</main>

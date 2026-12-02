@@ -1,0 +1,651 @@
+<app-menu></app-menu>
+ <body class="sb-nav-fixed">
+
+    <div id="layoutSidenav_content">
+
+      <main _ngcontent-rrl-c51>
+                    <div class="container">
+                      <div class="row justify-content-center">
+                        <div class="col-lg-25">
+
+                            <img class="img-responsive" style="display: block;max-width: 100%;height: auto;"
+                            src="https://deadv.uta.edu.ec/apps/postulaciones/trabajaconnosotros/iconos/BNN2.png" alt="">
+
+                        </div><br>
+                       <!--  <h3 style="text-align: center"><i class="fas fa-user"></i><b> TEMATICAS PARA POSTULAR</b></h3><br>-->
+                    </div>
+
+                      <div *ngIf="elementDatos == true">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-25">
+                                <div class="card shadow-lg border-0 rounded-lg mt-10">
+
+                                    <div class="card-header"><h4><i class="icon fa fa-user"></i> Información Personal del postulante</h4></div>
+                                    <div class="card-body">
+                                        <form>
+                                            <div class="d-flex align-items-center mt-3 mb-0">
+                                                    <select id="cbx_tipodoc" name="account" class="form-control" #mySelect (change)="tipodocumento(mySelect.value)">
+                                                            <option value="Seleccionar">Tipo de documento...</option>
+                                                            <option value="Cedula">Cédula</option>
+                                                            <option value="Pasaporte">Pasaporte</option>
+                                                        </select>&nbsp;&nbsp;&nbsp;
+
+                                                        <input *ngIf="this.tipodocu== '0'" class="form-control"  id="txt_cedula" type="text" placeholder="Número de Documento*:" (input)="checkCedula($event)"/>
+                                                        <input *ngIf="this.tipodocu== 'Seleccionar'" class="form-control"  id="txt_cedula" type="text" placeholder="Número de Documento*:" (input)="checkCedula($event)"/>
+                                                          <input *ngIf="this.tipodocu== 'Cedula'" value="{{this.ftra_cedula}}" class="form-control"  id="txt_cedula" type="text" placeholder="Número de Documento*:"  (focusout)="onFocusOutEvent($event)" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) || event.charCode == 0 || event.charCode == 46"/>
+                                                          <input *ngIf="this.tipodocu== 'Pasaporte'" value="{{this.ftra_cedula}}" class="form-control"  id="txt_cedula" type="text" placeholder="Número de Documento*:"  (focusout)="onFocusOutEvent($event)"/>
+                                            <!--               <input  value="{{this.ftra_tipo_documento}}" class="form-control"  id="cbx_tipodoc" type="text" placeholder="Tipo de documento" />
+                                                          &nbsp;&nbsp;&nbsp;
+                                                          <input value="{{this.ftra_cedula}}" class="form-control"  id="txt_cedula" type="text" placeholder="Número de Documento*:" />-->
+                                            </div>
+
+                                            <div class="d-flex align-items-center mt-3 mb-0">
+                                                <input class="form-control" id="txt_nombres" value="{{this.ftra_nombres}}" required="required" required  type="text" placeholder="Nombres" oninput="javascript:this.value=this.value.toUpperCase();" (input)="validarNombre($event)"/>
+                                                &nbsp;&nbsp;&nbsp;
+                                                <input class="form-control" id="txt_apellidos" value="{{this.ftra_apellidos}}" required type="text" placeholder="Apellidos" oninput="javascript:this.value=this.value.toUpperCase();" (input)="validarApellido($event)"/>
+
+                                            </div>
+
+                                            <div class="d-flex align-items-center mt-3 mb-0">
+                                              <input class="form-control" id="txt_correo" type="text" value="{{this.ftra_correo}}" placeholder="Correo Electrónico" oninput="javascript:this.value=this.value.toLowerCase();"/>
+                                              &nbsp;&nbsp;&nbsp;
+                                              <input class="form-control" id="txt_fecha_nac" type="date" value="{{this.ftra_fecha_nacimiento}}" placeholder="Fecha de Nacimiento" />
+
+                                          </div>
+                                            <div class="d-flex align-items-center mt-3 mb-0">
+                                              <input class="form-control" id="txt_telefono" type="text" value="{{this.ftra_celular}}" placeholder="Celular" maxlength="10" (input)="validarTelefono($event)"  />
+                                                &nbsp;&nbsp;&nbsp;
+                                                <input class="form-control" id="txt_ciudad" type="text" value="{{this.ftra_ciudad}}" placeholder="Ciudad de residencia" />
+
+                                            </div>
+                                          <div class="d-flex align-items-center mt-3 mb-0">
+                                                         <select id="cbx_docente" ftra_celularname="account" class="col-sm-6 form-control" #mySelectPV (change)="tipotutor(mySelectPV.value)">
+                                                                 <option value="">Es Docente de la UTA...</option>
+                                                                 <option value="Si">Si</option>
+                                                                 <option value="No">No</option>
+                                                             </select>
+                                                             &nbsp;&nbsp;&nbsp;
+                                                             <select id="cbx_tutor_dependencia" class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="trabaja.Relacion" aria-invalid="false" >
+                                                              <option value="">Relación de Dependencia...</option>
+                                                              <option value="Titular">Titular</option>
+                                                              <option value="Ocasional">Ocasional</option>
+                                                              <option value="Ninguna">Ninguna</option>
+                                                          </select>
+                                           </div>
+
+
+                                        </form>
+                                    </div>
+                                    <div class="card-footer text-center py-3">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                      <div class="row justify-content-center">
+                          <div class="col-lg-25">
+                              <div class="card shadow-lg border-0 rounded-lg mt-10">
+                                  <div class="card-header"><h4><i class="fa fa-book"></i> Información Académica</h4></div>
+                                  <div class="card-body">
+                                      <form>
+                                        <div class="row">
+                                          <div class="col-lg-12">
+                                              <div class="form-group">
+                                                  <label>Titulo de Tercer Nivel*:</label>
+                                                  <input class="form-control ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" value="{{this.ftra_titulo_tercer}}" id="txt_tercernivel" ng-model="trabaja.Tercer" required="" aria-invalid="true">
+                                              </div>
+                                          </div>
+                                      </div>
+                                      <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="form-group">
+                                                <label>Titulo de Cuarto Nivel*:</label>
+                                                <input class="form-control ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" value="{{this.ftra_titulo_cuarto}}" id="txt_cuartonivel" ng-model="trabaja.Cuarto" required="" aria-invalid="true">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                      <div class="col-lg-12">
+                                          <div class="form-group">
+                                              <label>Titulos Adicionales:</label>
+                                              <textarea class="form-control ng-pristine ng-untouched ng-valid ng-empty" id="txt_titu_adicional" value="{{this.ftra_titulo_adicional}}" ng-model="trabaja.Adicional" aria-invalid="false"></textarea>
+                                          </div>
+                                      </div>
+                                  </div>
+
+                                  <div class="row">
+                                  <div class="col-xs-6">
+                                      <div class="form-group">
+                                          <label>Experiencia en Capacitación*:</label>
+                                          <select  class="form-control ng-valid ng-not-empty ng-dirty ng-valid-parse ng-touched" id="cbx_experiencia" ng-model="trabaja.ExpCapacitacion" ng-selected="activarTiempo()" aria-invalid="false"#mySelectExp (change)="tipoExperienciaCap(mySelectExp.value)" >
+                                            <option value="Si">Si</option>
+                                              <option value="No">No</option>
+                                          </select>
+                                      </div>
+                                  </div>
+
+                                  <div  class="col-xs-6" ng-hide="tiempo" aria-hidden="false">
+                                      <div class="form-group">
+                                          <label>Tiempo(Años)*:</label>
+                                          <input id="tiempo" value="{{this.ftra_tiempo_experiencia}}" class="form-control ng-pristine ng-valid ng-not-empty ng-touched" id="txt_anios_exp"  aria-invalid="false" >
+                                      </div>
+                                  </div>
+                                  </div>
+                                  <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                                    <a><button type="button" name="" id="btnCancelar" class="btn btn-danger"
+                                        (click)="hidePersonalAtras()" ><i class="icon fa fa-arrow-left" title="Regresar" aria-label="Regresar a Datos Personales"></i>  Atras</button></a>
+                                        <a><button type="button" name="" id="btnFinalizar" class="btn btn-success"
+                                     (click)="showHojaVida()" >Siguiente <i class="icon fa fa-arrow-right" title="Siguiente" aria-label="Suiguiente Experiencia"></i></button></a>
+
+                                </div>
+
+                                      </form>
+
+                                  </div>
+                                </div>
+                                  <div class="card-footer text-center py-3">
+
+
+                                  </div>
+                              </div>
+                        </div>
+                      </div>
+                          <!--fina parte academico-->
+
+
+
+              <div *ngIf="elementTematicas == true">
+                <div class="row justify-content-center">
+                  <div class="col-lg-25">
+                      <div class="card shadow-lg border-0 rounded-lg mt-10">
+
+                          <div class="card-header"><h4><i class="icon fa fa-th-list"></i> A que temática desea aplicar</h4></div>
+                          <div class="card-body">
+
+                  <div style="display:none">
+                    <table id="datatablesSimple">
+                      <thead>
+                        <tr>
+
+                          <th>
+                              <a >DOCENCIAs</a></th>
+
+                      </tr>
+                      </thead>
+
+                  </table>
+                  </div>
+
+
+                  <div class="row">
+                    <div class="col-xs-12">
+
+
+
+                          <div _ngcontent-rrl-c51="" class="dataTable-container">
+                            <table _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" id="datatablesSimple" class="dataTable-table">
+                                <thead _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                    <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                        <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" >
+                                            <a >DOCENCIA</a></th>
+
+                                    </tr>
+                                </thead>
+
+                                <tbody  _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                    <tr  _ngcontent-wnl-c51="" *ngFor="let temati of tematicas">
+                                        <td _ngcontent-wnl-c51=""><input type="checkbox" [checked]="tematicasChecked(temati,tematicaInv)"  (change)="tematicasSeleccionadas($event,tematicaInv)" [value]="temati.temid+'.'+temati.temnombre" id="checkboxdoc{{temati.temid}}">&nbsp;&nbsp;&nbsp;{{temati.temnombre}}</td>
+
+
+                                    </tr>
+                                </tbody>
+
+                                <thead _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                  <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                      <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" >
+                                          <a >ESPECÍFICAS</a></th>
+
+                                  </tr>
+                              </thead>
+
+                              <tbody _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                  <tr _ngcontent-wnl-c51="" *ngFor="let temespecificas of tematicasEspecificas">
+                                      <td _ngcontent-wnl-c51=""><input  id="checkboxesp{{temespecificas.temid}}" [checked]="tematicasChecked(temespecificas,tematicaInv)"  (change)="tematicasSeleccionadas($event,tematicaInv)" [value]="temespecificas.temid+'.'+temespecificas.temnombre" type="checkbox">&nbsp;&nbsp;&nbsp;{{temespecificas.temnombre}}</td>
+
+
+                                  </tr>
+                              </tbody>
+                              <thead _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" >
+                                        <a >TICS</a></th>
+
+                                </tr>
+                            </thead>
+
+                            <tbody _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                <tr _ngcontent-wnl-c51="" *ngFor="let tematic of tematicasTics">
+                                    <td _ngcontent-wnl-c51=""><input type="checkbox" id="checkboxtic{{tematic.temid}}" [checked]="tematicasChecked(tematic,tematicaInv)" (change)="tematicasSeleccionadas($event,tematicaInv)" [value]="tematic.temid+'.'+tematic.temnombre">&nbsp;&nbsp;&nbsp;{{tematic.temnombre}}</td>
+
+
+                                </tr>
+                            </tbody>
+                            <thead _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                              <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                  <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" >
+                                      <a >INVESTIGACIÓN</a></th>
+
+                              </tr>
+                          </thead>
+
+
+                          <tbody _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                              <tr _ngcontent-wnl-c51="" *ngFor="let tematicasInv of tematicasInvestigacion">
+                                  <td _ngcontent-wnl-c51=""><input type="checkbox" [value]="tematicasInv.temid+'.'+tematicasInv.temnombre" [checked]="tematicasChecked(tematicasInv,tematicaInv)" (change)="tematicasSeleccionadas($event,tematicaInv)" id="checkboxinv{{tematicasInv.temid}}" >&nbsp;&nbsp;&nbsp;{{tematicasInv.temnombre}}</td>
+
+
+                              </tr>
+                          </tbody>
+
+                          <!--salud y gerencial-->
+
+                          <thead _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                            <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                                <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" >
+                                    <a >SALUD</a></th>
+
+                            </tr>
+                        </thead>
+
+
+                        <tbody _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                            <tr _ngcontent-wnl-c51="" *ngFor="let tematicasSal of tematicasSalud">
+                                <td _ngcontent-wnl-c51=""><input type="checkbox" [value]="tematicasSal.temid+'.'+tematicasSal.temnombre" [checked]="tematicasChecked(tematicasSal,tematicaInv)" (change)="tematicasSeleccionadas($event,tematicaInv)" id="checkboxsal{{tematicasSal.temid}}" >&nbsp;&nbsp;&nbsp;{{tematicasSal.temnombre}}</td>
+
+
+                            </tr>
+                        </tbody>
+
+                        <thead _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                          <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                              <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" >
+                                  <a >GERENCIAL</a></th>
+
+                          </tr>
+                      </thead>
+
+
+                      <tbody _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                          <tr _ngcontent-wnl-c51="" *ngFor="let tematicasGer of tematicasGerencial">
+                              <td _ngcontent-wnl-c51=""><input type="checkbox" [value]="tematicasGer.temid+'.'+tematicasGer.temnombre" [checked]="tematicasChecked(tematicasGer,tematicaInv)" (change)="tematicasSeleccionadas($event,tematicaInv)" id="checkboxger{{tematicasGer.temid}}" >&nbsp;&nbsp;&nbsp;{{tematicasGer.temnombre}}</td>
+
+
+                          </tr>
+                      </tbody>
+
+
+                            </table>
+
+                        </div>
+
+                </div>
+                <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+
+                        <a></a>
+                        <button *ngIf="elementTematicas == true" (click)="showInformacionPersonal()" type="submit" class="btn btn-success center-block">Siguiente <i class="icon fa fa-arrow-right" title="Suiguiente" aria-label="Continuar a Datos Personales"></i></button>
+                      </div>
+
+
+                </div>
+
+                </div>
+                                </div>
+                                  <div class="card-footer text-center py-3">
+
+
+                                  </div>
+                              </div>
+                        </div>
+
+              </div><!--fin div tematicas-->
+
+              <div *ngIf="elementHojaVida == true">
+                <div class="row justify-content-center">
+                  <div class="col-lg-25">
+                      <div class="card shadow-lg border-0 rounded-lg mt-10">
+
+                          <div class="card-header"><h4><i class="fa fa-graduation-cap"></i> Hoja de vida</h4></div>
+                          <div class="card-body">
+
+                            <div id="graph-area" ng-view="" class="ng-scope" >
+                             <!-- <div class="jumbotron ng-scope">
+                              <p>Para conecerle mejor por favor adjunte su hoja de vida.</p>
+                          </div>-->
+
+
+                          <ol class="breadcrumb ng-scope">
+                            <li class="active">
+                                <h6><i class="fa fa-book"></i> Adjunte su hoja de vida </h6>
+                            </li>
+                        </ol>
+                        <form name="myForm" method="post" enctype="multipart/form-data" ng-submit="answer(ev,'subir')" class="ng-pristine ng-valid ng-scope">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div>
+                                      <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+
+                                      </div>
+                                      <div class="d-flex align-items-left justify-content-between ">
+
+                                        <form (ngSubmit)="upload()">
+                                          <table>
+                                            <tr>
+                                              <td ><input type="file" id="txtfile_hv" file-model="myFile"  (change)="seleccionarArchivo($event)" required="required" class="form-control"></td>
+                                              &nbsp;&nbsp;&nbsp;<td><button type="submit" class="btn btn-secondary"><i class="fas fa-upload"></i>&nbsp;&nbsp; SUBIR HOJA DE VIDA </button>&nbsp;&nbsp;&nbsp;
+                                                </td><td *ngIf="this.archivoSubidoHV==true">
+                                                <p style=" color:whitesmoke;background-color:green">Su documento se ha subido con éxito <i class="icon fa fa-check" title="Subido" aria-label="Se ha subido su documento"></i></p>
+                                              </td>
+                                            </tr>
+                                          </table>
+
+
+                                        </form>
+
+
+                                      </div>
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+
+
+
+
+
+
+                      </div>
+
+                      <!--
+                          <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                            <button type="button" name="" id="btnCancelar" class="btn btn-danger"
+                              (click)="hideHojaVidaAtras()" ><i class="icon fa fa-arrow-left" title="Regresar" aria-label="Regresar a Datos Personales"></i> Atras</button>
+                                <a><button type="submit" class="btn btn-success" (click)="guardarPostulante()">Enviar postulación</button></a>
+
+                        </div>-->
+                        <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                          <button type="button" name="" id="btnCancelar" class="btn btn-danger"
+                            (click)="hideHojaVidaAtras()" ><i class="icon fa fa-arrow-left" title="Regresar" aria-label="Regresar a Datos Personales"></i> Atras</button>
+                              <a><button type="submit" class="btn btn-success" (click)="verificarDatos()"><i class="icon fa fa-save" title="Enviar" aria-label="Enviar Postulación"></i> Enviar postulación</button></a>
+
+                      </div>
+
+                          </div>
+
+                        </div>
+                          <div class="card-footer text-center py-3">
+
+
+                          </div>
+                      </div>
+                </div>
+
+            </div><!--fin div hoja de vida-->
+
+            <!-- Modalidades-->
+            <!--<div *ngIf="elementHojaVida == true">
+              <div class="row justify-content-center">
+                <div class="col-lg-25">
+                    <div class="card shadow-lg border-0 rounded-lg mt-10">
+
+                        <div class="card-header"><h4><i class="fas fa-chalkboard-teacher"></i> Modalidad</h4></div>
+                        <div class="card-body">
+                          <div style="text-align: justify;"><p><b>Articulo 25.</b> <i>De los requisitos para ser instructor. -</i> Los instructores de los cursos y/o programas deberán estar en pleno ejercicio de los derechos previstos por la Constitución de la República del Ecuador y la Ley,
+                             para el desempeño de una función pública, y serán profesionales con <b>formación académica de al menos tercer nivel.</b> Deberán acreditar la función profesional y/o docente a nivel superior <b>mínima de dos años.</b> </p>
+                            <p>Para el caso de los <b>instructores que impartan cursos y/o programas en modalidad virtual y/o b-learning,</b> a más de los indicados en el párrafo anterior deberán presentar<b> experiencia en educación virtual, en lo referente al uso de plataformas educativas, tutorías virtuales, ya sea con certificados como tutores y/o
+                               la aprobación de cursos relacionados en el ámbito de la educación en línea, ambientes virtuales de aprendizaje. </b></p></div>
+
+                        <ol class="breadcrumb ng-scope">
+                          <li class="active">
+                          <h6><i class="icon fa fa fa-users"></i> Modalidad Presencial &nbsp;&nbsp;&nbsp;<input  id="checkboxpresencial" value="Si" (change)="Checkpresencial($event)" type="checkbox"></h6>
+                          <p style=" color:whitesmoke;background-color:#f26522">Certificado como capacitador *</p>
+                      </li>
+
+                      </ol>
+                      <form *ngIf="archivopresencial == true" name="myFormp" method="post" enctype="multipart/form-data" ng-submit="answer(ev,'subir')" class="ng-pristine ng-valid ng-scope">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div>
+                                  <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+
+                                  </div>
+                                  <div class="d-flex align-items-left justify-content-between ">
+
+                                    <form (ngSubmit)="uploadPre()">
+                                      <table>
+                                        <tr>
+                                          <td ><input type="file" id="txtfile_pre" file-model="myFilep"  (change)="seleccionarArchivoPres($event)" required="required" class="form-control"></td>
+                                          &nbsp;&nbsp;&nbsp;<td><button type="submit" class="btn btn-secondary"><i class="fas fa-cloud-upload-alt"></i> &nbsp;&nbsp;SUBIR CERTIFICACIÓN </button>&nbsp;&nbsp;&nbsp;
+
+                                          </td>
+                                          <td *ngIf="this.archivoSubidopresencial==true">
+                                            <p style=" color:whitesmoke;background-color:green">Su documento se ha subido con éxito <i class="icon fa fa-check" title="Subido" aria-label="Se ha subido su documento"></i></p>
+                                          </td>
+                                        </tr>
+                                      </table>
+
+
+                                    </form>
+
+
+                                  </div>
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+
+                      <ol class="breadcrumb ng-scope">
+                        <li class="active">
+                            <h6><i class="fa fa-laptop "></i> Modalidad Virtual &nbsp;&nbsp;&nbsp;<input  id="checkboxvirtual" value="Si" (change)="Checkvirtual($event)" type="checkbox"></h6><p style=" color:whitesmoke;background-color:#f26522">Certificado de experiencia en manejo de aulas virtuales *</p>
+                        </li>
+                    </ol>
+                    <form *ngIf="archivoVirtual == true" name="myFormV" method="post" enctype="multipart/form-data" ng-submit="answer(ev,'subir')" class="ng-pristine ng-valid ng-scope">
+                      <div class="row">
+                          <div class="col-lg-12">
+                              <div>
+                                <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+
+                                </div>
+                                <div class="d-flex align-items-left justify-content-between ">
+
+                                  <form (ngSubmit)="uploadVirt()">
+                                    <table>
+                                      <tr>
+                                        <td ><input type="file" id="txtfile_virt" file-model="myFile"  (change)="seleccionarArchivoVirt($event)" required="required" class="form-control"></td>
+                                        &nbsp;&nbsp;&nbsp;<td><button type="submit" class="btn btn-secondary"><i class="fas fa-file-upload"></i>&nbsp;&nbsp; SUBIR CERTIFICACIÓN</button>&nbsp;&nbsp;&nbsp;
+
+                                        </td>
+                                        <td *ngIf="this.archivoSubidoVirtual==true">
+                                          <p style=" color:whitesmoke;background-color:green">Su documento se ha subido con éxito <i class="icon fa fa-check" title="Subido" aria-label="Se ha subido su documento"></i></p>
+                                        </td>
+                                      </tr>
+                                    </table>
+
+
+                                  </form>
+
+
+                                </div>
+
+
+
+                              </div>
+                          </div>
+                      </div>
+                  </form>
+
+
+
+
+
+
+
+                        <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                          <button type="button" name="" id="btnCancelar" class="btn btn-danger"
+                            (click)="hideHojaVidaAtras()" ><i class="icon fa fa-arrow-left" title="Regresar" aria-label="Regresar a Datos Personales"></i> Atras</button>
+                              <a><button type="submit" class="btn btn-success" (click)="verificarDatos()"><i class="icon fa fa-save" title="Enviar" aria-label="Enviar Postulación"></i> Enviar postulación</button></a>
+
+                      </div>
+
+                        </div>
+
+                      </div>
+                        <div class="card-footer text-center py-3">
+
+
+                        </div>
+                    </div>
+              </div>
+
+          </div>-->
+
+          <!--fin div certificados presencial y virtual-->
+
+
+          <div *ngIf="elementResumen == true">
+            <div class="row justify-content-center">
+              <div class="col-lg-25">
+                  <div class="card shadow-lg border-0 rounded-lg mt-10">
+
+                      <div class="card-header"><h4><i class="fa fa-graduation-cap"></i> Resumen de postulación</h4></div>
+                      <div class="card-body">
+                        <div class="jumbotron ng-scope" style="margin: auto;width: 70%;border: 3px solid #f26522;padding: 10px;text-align: center;" >
+
+                      <div style="text-align: center;">
+
+                        <img width="400"  src="http://deadv.uta.edu.ec/apps/postulaciones/trabajaconnosotros/TRABAJA-CON-NOSOTROS--FOTO-3.png">
+
+                        </div>
+                      <br>
+
+                      <ol class="breadcrumb ng-scope">
+
+                        <li class="active">
+                          <h6><i class="fa fa-book"></i> Su postulación se ha enviado mediante el siguiente detalle:</h6>
+                      </li>
+                    </ol>
+                    <form name="myForm" method="post" enctype="multipart/form-data" ng-submit="answer(ev,'subir')" class="ng-pristine ng-valid ng-scope">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div>
+                                  <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                                    <table>
+                                      <th>
+                                        <h5 ><b>Datos Personales</b></h5>
+                                      </th>
+                                      <tr>
+                                        <td><b>Cédula</b></td>
+                                        <td>{{this.ftra_cedula}}</td>
+                                      </tr>
+                                      <tr>
+                                        <td><b>Nombres</b></td>
+                                        <td>{{this.ftra_nombres}} {{this.ftra_apellidos}}</td>
+                                      </tr>
+                                      <tr>
+                                        <td><b>F. Nacimiento</b></td>
+                                        <td>{{this.ftra_fecha_nacimiento}}</td>
+                                      </tr>
+                                      <tr>
+                                        <td><b>Correo</b></td>
+                                        <td>{{this.ftra_correo}}</td>
+                                      </tr>
+                                      <tr>
+                                        <td><b>Ciudad</b></td>
+                                        <td>{{this.ftra_ciudad}}</td>
+                                      </tr>
+                                    </table>
+                                  </div>
+                                  <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                                    <table>
+
+                                        <th><h5><b>Temáticas seleccionadas</b></h5></th>
+
+                                      <tr  _ngcontent-wnl-c51="" *ngFor="let temati of this.fieldArraySel">
+                                        <td _ngcontent-wnl-c51=""><i class="fa fa-check"></i>&nbsp;&nbsp;&nbsp;{{temati}}</td>
+
+
+                                    </tr>
+                                    </table>
+                                  </div>
+
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+
+                  </div>
+                  <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                    <a></a>
+
+                        <a><button type="submit" class="btn btn-danger" (click)="finalizar()"><i class="fas fa-window-close" title="Cerrar" aria-label="Cerrar Postulación"></i> Cerrar</button></a>
+
+                </div>
+
+                  <!--
+                      <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                        <button type="button" name="" id="btnCancelar" class="btn btn-danger"
+                          (click)="hideHojaVidaAtras()" ><i class="icon fa fa-arrow-left" title="Regresar" aria-label="Regresar a Datos Personales"></i> Atras</button>
+                            <a><button type="submit" class="btn btn-success" (click)="guardarPostulante()">Enviar postulación</button></a>
+
+                    </div>-->
+
+                      </div>
+
+                    </div>
+                      <div class="card-footer text-center py-3">
+
+
+                      </div>
+                  </div>
+            </div>
+
+        </div><!--fin div resumen -->
+
+
+
+
+            </div> <!--fina div container-->
+
+
+
+
+
+
+      </main>
+
+
+
+
+    </div>
+
+
+
+
+    </body>
+
+<script></script>
+

@@ -1,0 +1,105 @@
+<app-menu></app-menu>
+<body class="sb-nav-fixed">
+
+  <div id="layoutSidenav_content">
+
+    <main>
+      <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-25">
+                <div class="card shadow-lg border-0 rounded-lg mt-10">
+                    <div class="card-header"><h3 class="text-center font-weight-light my-6"><b>Calificar Tutores</b>
+                    </h3></div>
+                    <div class="card-body">
+
+          <table class="table table-bordered">
+          <tbody><tr>
+            <td><b>Nº Registros</b></td>
+            <td><b>Temática</b></td>
+          </tr>
+          <tr>
+            <td>
+                <b><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" ng-model="count.Cantidad" readonly="" aria-invalid="false" value="{{totalpostulantes}}"></b>
+            </td>
+            <td>
+                <select class="form-control ng-valid ng-not-empty ng-dirty ng-valid-parse ng-touched"  id="cmbtematica" ng-model="nombretema" ng-change="paginacion(0,tematica.Codigo,cmbDocente,cmbExperiencia);" aria-invalid="false"  (change)="consultaporSeleccion()" >
+                   <option value="">- Seleccione -</option>
+                    <option *ngFor="let temas of tematicas" [value]="temas.temid+'-'+temas.temnombre"  >{{temas.temnombre}}
+                    </option>
+                </select>
+            </td>
+          </tr>
+          </tbody></table>
+
+
+          <div class="table-responsive col-lg-12">
+            <table class="table table-bordered" style="font-size:12px;text-align: center;">
+              <thead _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+                <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" style="text-align: center;">
+
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 10%;">
+                        <a >Identificación</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 25%;">
+                        <a >Nombres</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 15%;">
+                        <a >Correo</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 14%;">
+                        <a >Título afin</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 16%;">
+                        <a >Exp. Instructor</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 16%;">
+                        <a >Exp. Plataformas</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 16%;">
+                        <a >Exp. Laboral</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 16%;">
+                        <a >Act. Área</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 10%;">
+                        <a >Total</a></th>
+                </tr>
+            </thead>
+            <tbody _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+              <tr _ngcontent-wnl-c51="" *ngFor="let usuario of users;">
+
+                  <td _ngcontent-wnl-c51="">{{usuario.identificacion}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.nombres}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.correo}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.nota_tit_area}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.nota_exp_instructor}}</td>
+                  <td _ngcontent-wnl-c51="" >{{usuario.nota_exp_plataformas}}</td>
+
+                  <td _ngcontent-wnl-c51="">{{usuario.nota_exp_laboral}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.nota_act_area}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.nota_total_postulante}}</td>
+                  <!-- <td _ngcontent-wnl-c51="" >
+                      <div class="d-flex align-items-right justify-content-between mt-14 mb-0">
+                      <button [ngStyle]="{'display':usuario.tut_estado=='CALIFICADO'?'none':'block'}" class="btn btn-success" (click)="calificarVista(usuario.identificacion, usuario.id)"><i class="icon fa fa-edit fa-fw " title="Calificar Postulante" aria-label="Calificar Postulante"></i></button>
+                      <button [ngStyle]="{'display':usuario.tut_estado!='CALIFICADO'?'none':'block'}" class="btn btn-primary" (click)="vercalificacionVista(usuario.identificacion, usuario.id)"><i class="icon fa fa-eye fa-fw " title="Ver Calificación" aria-label="Ver Calificación"></i></button>
+                      <button [ngStyle]="{'display':usuario.tut_estado!='CALIFICADO'?'none':'block'}" class="btn btn-success" (click)="verFormularioPDF(usuario.identificacion, usuario.id)"><i class="fa fa-file-pdf" title="Ver Postulante" aria-label="Ver Postulante"></i></button>
+                      </div>
+                  </td>-->
+              </tr>
+          </tbody>
+            </table>
+
+
+
+        </div>
+       <!-- <div class="d-flex align-items-right justify-content-between mt-14 mb-0">
+
+          <button class="btn btn-success" (click)="verReportePDF(this.idtema)">Ver Reporte<i class="fa fa-file-pdf" title="Ver Reporte" aria-label="Ver Reporte"></i></button>
+          </div>
+      fin de la vista listas-->
+
+      <div class="card-footer text-center py-3"><button class="btn btn-success" (click)="verReportePDF(this.idtema)">Ver Reporte <i class="fa fa-file-pdf" title="Ver Reporte" aria-label="Ver Reporte"></i></button></div>
+
+    </div>
+
+</div>
+</div>
+</div>
+</div>
+</main>
+
+</div>
+
+</body>

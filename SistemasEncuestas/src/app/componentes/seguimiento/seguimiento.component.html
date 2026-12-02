@@ -1,0 +1,266 @@
+<app-menu></app-menu>
+<body class="sb-nav-fixed">
+
+  <div id="layoutSidenav_content">
+
+    <main>
+      <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-25">
+                <div class="card shadow-lg border-0 rounded-lg mt-10">
+                    <div class="card-header"><h3 class="text-center font-weight-light my-6"><b>SEGUIMIENTO Y NOTIFICACIÓN DE POSTULACIÓN</b>
+                    </h3></div>
+                    <div class="card-body">
+
+          <table class="table table-bordered">
+          <tbody><tr>
+            <td><b>Nº Registros</b></td>
+            <td><b>Temática</b></td>
+          </tr>
+          <tr>
+            <td>
+                <b><input class="form-control text-center ng-pristine ng-untouched ng-valid ng-not-empty" type="text" ng-model="count.Cantidad" readonly="" aria-invalid="false" value="{{totalpostulantes}}"></b>
+            </td>
+            <td>
+                <select class="form-control ng-valid ng-not-empty ng-dirty ng-valid-parse ng-touched"  id="cmbtematica" ng-model="nombretema" ng-change="paginacion(0,tematica.Codigo,cmbDocente,cmbExperiencia);" aria-invalid="false"  (change)="consultaporSeleccion()" >
+                   <option value="">- Seleccione -</option>
+                    <option *ngFor="let temas of tematicas" [value]="temas.temid+'-'+temas.temnombre"  >{{temas.temnombre}}
+                    </option>
+                </select>
+            </td>
+          </tr>
+          </tbody></table>
+
+
+          <div class="table-responsive col-lg-12">
+            <table class="table table-bordered" style="font-size:12px;text-align: center;">
+              <thead _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" style="background: #0d2c6c;
+              color: white;">
+                <tr _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" style="text-align: center;">
+
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 10%;">
+                        <a >Documento</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 25%;">
+                        <a >Postulante</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 14%;">
+                        <a >Notificación general</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 16%;">
+                        <a >Notificación Terna</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 16%;">
+                        <a >Fecha de entrevista</a></th>
+                        <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 15%;">
+                          <a >Nota CV</a></th>
+                          <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 15%;">
+                            <a >D. Temática</a></th>
+                            <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 15%;">
+                              <a >D. Aula</a></th>
+                              <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 15%;">
+                                <a >H. Blandas</a></th>
+                        <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 15%;">
+                          <a >Nota entrevista</a></th>
+                        <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 15%;">
+                        <a >Nota final</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 16%;">
+                        <a >Notificación Ganador</a></th>
+                    <th _ngcontent-rrl-c51="" _ngcontent-wnl-c51="" data-sortable="" style="width: 16%;">
+                        <a >Opciones</a></th>
+
+                </tr>
+            </thead>
+            <tbody _ngcontent-rrl-c51="" _ngcontent-wnl-c51="">
+              <tr _ngcontent-wnl-c51="" *ngFor="let usuario of users;">
+
+                  <td _ngcontent-wnl-c51="">{{usuario.identificacion}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.nombres}}</td>
+
+                  <td _ngcontent-wnl-c51="">{{usuario.tutem_fechanotificado}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.tutem_fechanotificado_terna}}</td>
+                  <td _ngcontent-wnl-c51="" >{{usuario.tutem_fecha_entrevista_asigna}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.tutem_nota_hv}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.cal_dom_tem_entrev}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.cal_dom_aula_entrev}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.cal_hab_bland_entrev}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.tutem_nota_entrevista}}</td>
+                  <td _ngcontent-wnl-c51="">{{usuario.tutem_nota_final}}</td>
+
+                  <td _ngcontent-wnl-c51="">{{usuario.tutem_fechanotificado_finales}}</td>
+                   <td _ngcontent-wnl-c51="" >
+                      <div class="d-flex align-items-right justify-content-between mt-14 mb-0">
+                      <!--<button [ngStyle]="{'display':usuario.tut_estado=='CALIFICADO'?'none':'block'}" class="btn btn-success" ><i class="icon fa fa-edit fa-fw " title="Calificar Postulante" aria-label="Calificar Postulante"></i></button>
+                      <button [ngStyle]="{'display':usuario.tut_estado!='CALIFICADO'?'none':'block'}" class="btn btn-primary" ><i class="icon fa fa-eye fa-fw " title="Ver Calificación" aria-label="Ver Calificación"></i></button>
+                      <button [ngStyle]="{'display':usuario.tut_estado!='CALIFICADO'?'none':'block'}" class="btn btn-success"><i class="fa fa-file-pdf" title="Ver Postulante" aria-label="Ver Postulante"></i></button>
+                      <div class="ml-auto text-right">
+                        <button type="button" class="btn btn-primary" data-toggle="modal"
+                        data-target=".modalNuevoSuministro" data-bs-toggle="modal" data-bs-target="#encuestaModal">Nuevo  <i class="fa fa-file" aria-hidden="true"></i></button>
+                      </div>-->
+                      <button *ngIf="usuario.tutem_fechanotificado_terna && !usuario.tutem_fecha_entrevista_asigna" type="button" id="notififcar"
+                      (click)="onClickNotificar(usuario.nombres,usuario.tutem_traid_postulante,usuario.tutem_codigo)" class="btn btn-info" width="15%" data-bs-toggle="modal" data-bs-target="#notificarEntrevista" >Notificar<i class="fa fa-envelope fa-fw"></i></button>
+                      &nbsp;<button *ngIf="usuario.tutem_fechanotificado_terna && !usuario.tutem_nota_entrevista" type="button" id="calificar"
+                      (click)="onClickCalificar(usuario.nombres,usuario.tutem_traid_postulante,usuario.tutem_codigo,usuario.cal_totalhv_postulante,usuario.cal_conv_codigo)" class="btn btn-info" width="15%" data-bs-toggle="modal" data-bs-target="#calificacionEntrevista" >Calificar<i class="icon fa fa-edit fa-fw" aria-hidden="true"></i></button>
+                    </div>
+                  </td>
+              </tr>
+          </tbody>
+            </table>
+
+
+
+        </div>
+
+      <div class="card-footer text-center py-3"><button class="btn btn-success" (click)="verReportePDFV3(this.idtema)">Ver Reporte <i class="fa fa-file-pdf" title="Ver Reporte" aria-label="Ver Reporte"></i></button></div>
+
+    </div>
+
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+</div>
+
+                      <!-- Modal notificacion Entrevista-->
+                      <div class="modal fade" id="notificarEntrevista" tabindex="-1" aria-labelledby="notificarEntrevista" aria-hidden="true">
+                        <div class="modal-dialog">
+                          <div class="modal-content">
+                            <div class="modal-header" style="text-align: center;">
+                              <h5 class="modal-title text-danger" id="notificarEntrevista" style="text-align: center;">NOTIFICAR ENTREVISTA</h5>
+                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+
+                                    <form>
+                                      <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                        <label class="col-sm-3">Aspirante</label>
+                                          <input  class="form-control"  id="txt_asprirante_noti" type="text" placeholder="Aspirante" disabled="true" />&nbsp;&nbsp;
+
+                                      </div>
+
+                                         <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Fecha</label>
+                                            <input  class="form-control"  id="txt_fechanoti" type="text" placeholder="Aspirante" disabled="true" />
+
+                                        </div>
+
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Fecha y hora Entrevista</label>
+                                            <input  class="form-control"  id="txt_fech_entrev" type="date" placeholder="Fecha de entrevista" (change)="fechaEntrevista()"/>
+
+                                            <input  class="form-control"  id="txt_hora_entrev" type="time" placeholder="Hora de entrevista"/>
+
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Modalidad</label>
+                                          <select class="form-control ng-valid ng-not-empty ng-dirty ng-valid-parse ng-touched"  id="cmbSiNo_modalidad" ng-model="nombretema" ng-change="paginacion(0,tematica.Codigo,cmbDocente,cmbExperiencia);" aria-invalid="false"  (change)="modalidadEntrevista()" >
+                                            <option value="">- Seleccione -</option>
+                                            <option value="Presencial">Presencial</option>
+                                            <option value="Virtual">Virtual</option>
+                                         </select>
+
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3" *ngIf="this.virtual=='1'">Enlace</label>
+                                          <label class="col-sm-3" *ngIf="this.presencial=='1'" >Ubicación</label>
+                                        <input  class="form-control" *ngIf="this.presencial=='1' || this.virtual=='1'"  id="txt_modalidad_entrev" type="text" placeholder="Enlace o ubicación"/>
+
+                                        </div>
+
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Notificación</label>
+                                            <select class="form-control ng-valid ng-not-empty ng-dirty ng-valid-parse ng-touched"  id="cmbSiNo_noti" ng-model="nombretema" ng-change="paginacion(0,tematica.Codigo,cmbDocente,cmbExperiencia);" aria-invalid="false">
+                                              <option value="">- Seleccione -</option>
+                                              <option value="Si">Si</option>
+                                              <option value="No">No</option>
+                                           </select>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Medio de Notificación</label>
+                                            <input class="form-control" id="txt_medio_noti" type="text" placeholder="Medio de Notificación"  oninput="javascript:this.value=this.value.toUpperCase();"/>
+
+                                        </div>
+
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Observación</label>
+                                          <textarea class="form-control text-center" type="text" id="txtObservacion_noti" aria-invalid="false" placeholder="Observación adicional"></textarea>
+                                        </div>
+                                        <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                                            <a class="btn btn-warning"   data-bs-dismiss="modal" >Cancelar</a>
+                                            <a class="btn btn-primary"  data-bs-dismiss="modal" (click)="onClickGuardarNotificacion()" >Guardar</a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                                </div>
+                            </div>
+
+
+                      <!-- Modal calificacionEntrevista-->
+                      <div class="modal fade" id="calificacionEntrevista" tabindex="-1" aria-labelledby="calificacionEntrevista" aria-hidden="true">
+                        <div class="modal-dialog">
+                          <div class="modal-content">
+                            <div class="modal-header" style="text-align: center;">
+                              <h5 class="modal-title text-danger" id="calificacionEntrevista" style="text-align: center;">CALIFICAR ENTREVISTA</h5>
+                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+
+                                    <form>
+
+                                         <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Aspirante</label>
+                                            <input  class="form-control"  id="txt_asprirante_calf" type="text" placeholder="Aspirante" disabled="true" />
+
+
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
+                                          <label class="col-sm-3">Fecha</label>
+                                          <input  class="form-control"  id="txt_fech_calf" type="date" placeholder="Fecha"/>
+
+
+                                        </div>
+
+                                        <div class="d-flex align-items-center mt-3 mb-0">
+                                          <label class="col-sm-3">Medio de entrevista</label>
+                                            <input class="form-control" id="txt_medio_calf" type="text" placeholder="Medio de Notificación"  oninput="javascript:this.value=this.value.toUpperCase();"/>
+
+                                        </div>
+                                        <div class="d-flex align-items-center mt-3 mb-0">
+                                          <label class="col-sm-3">Dominio Temática </label>
+                                            <input class="form-control" id="txt_nota_calf_tem" type="text" placeholder="/10 pts"  (keyup)="sumarNotaEntrevista()" onkeypress='return event.charCode >= 48 && event.charCode <= 57' />
+
+                                        </div>
+                                        <div class="d-flex align-items-center mt-3 mb-0">
+                                          <label class="col-sm-3">Dominio Aula</label>
+                                            <input class="form-control" id="txt_nota_calf_aula" type="text" placeholder="/10 pts" (keyup)="sumarNotaEntrevista()" onkeypress='return event.charCode >= 48 && event.charCode <= 57'/>
+
+                                        </div>
+                                        <div class="d-flex align-items-center mt-3 mb-0">
+                                          <label class="col-sm-3">Habilidades Blandas</label>
+                                            <input class="form-control" id="txt_nota_calf_hab" type="text" placeholder="/10 pts" (keyup)="sumarNotaEntrevista()" onkeypress='return event.charCode >= 48 && event.charCode <= 57' />
+
+                                        </div>
+                                        <div class="d-flex align-items-center mt-3 mb-0">
+                                          <label class="col-sm-3">Nota de entrevista</label>
+                                            <input class="form-control" id="txt_nota_fin_entrev" type="text" placeholder="/30 pts" disabled="true" [value]="this.totalpuntaje" />
+
+                                        </div>
+                                        <div class="d-flex align-items-center mt-3 mb-0">
+                                          <label class="col-sm-3">Observación</label>
+                                          <textarea class="form-control text-center" type="text" id="txtObservacion_calf" aria-invalid="false" placeholder="Observación adicional"></textarea>
+                                        </div>
+                                        <div class="d-flex align-items-right justify-content-between mt-4 mb-0">
+                                            <a class="btn btn-warning"   data-bs-dismiss="modal" >Cancelar</a>
+                                            <a class="btn btn-primary"  data-bs-dismiss="modal" (click)="onClickGuardarCalificacion()" >Guardar</a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                                </div>
+                            </div>
+
+
+</body>
+
